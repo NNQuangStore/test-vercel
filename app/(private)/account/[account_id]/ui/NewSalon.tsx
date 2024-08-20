@@ -1,0 +1,115 @@
+'use client'
+import Button from "@/components/Button"
+import Input from "@/components/Input";
+import Modal from "@/components/Modal"
+import Select from "@/components/Select";
+import { timezoneOptions } from "@/utils/timezone";
+import { Form, Spin } from "antd";
+import { useState } from "react"
+import PhoneInput from "@/components/Input/PhoneInput";
+import { flatten } from "lodash";
+import { IApiCreateSalonAccountBodyData, useCreateSalonAccount } from "../../salon/services/createSalonAccount";
+
+export interface IFormValues {
+    companyName: string;
+    email: string;
+    phone: string;
+    address: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    timeZone: string;
+}
+
+type Props = {
+    accountId: string;
+};
+const NewSalon = ({ accountId }: Props) => {
+    const createHooks = useCreateSalonAccount(accountId);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [form] = Form.useForm();
+
+    const showModal = () => {
+        form.resetFields();
+        setIsModalOpen(true);
+    };
+
+    const handleCancel = () => {
+        setIsModalOpen(false);
+    };
+
+    const handleFinish = async (values: IFormValues) => {
+        const data: IApiCreateSalonAccountBodyData = {
+            address: values.address,
+            city: values.city,
+            email: values.email,
+            phone: values.phone.replace(/[^0-9]/g, ''),
+            state: values.state,
+            timeZone: values.timeZone,
+            zipCode: values.zipCode,
+            accountId,
+            companyName: values.companyName,
+        };
+        try {
+            await createHooks.call(data);
+            setIsModalOpen(false);
+        } catch (error) {
+        }
+    };
+
+    return (
+        <div>
+            <Button secondary icon="plus" onClick={showModal}>New Salon</Button>
+            <Modal open={isModalOpen} destroyOnClose={true} width={900} onClose={handleCancel}>
+                <Spin spinning={createHooks.pending}>
+                    <Form form={form} onFinish={handleFinish} className="flex flex-col gap-8">
+                        <div className="flex flex-col gap-6 ">
+                            <div className="text-text-5 font-medium text-2xl">Add Salon</div>
+                            <div className="flex flex-col gap-4">
+                                <p className="text-text-4 font-semibold text-lg">INFORMATION</p>
+                                <div className="grid grid-cols-2 gap-6">
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <Input name={'companyName'} label="Company Name" placeholder="Please enter" required requiredMessage="Please enter" />
+                                    </div>
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <Input name={'email'} label="Email" placeholder="Please enter" required requiredMessage="Please enter" />
+                                    </div>
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <PhoneInput name={'phone'} label="Phone" placeholder="(***) ***-****" required requiredMessage="Please enter" />
+                                    </div>
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <Input name={'address'} label="Address" placeholder="Please enter" />
+                                    </div>
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <Input name={'city'} label="City" placeholder="Please enter" />
+                                    </div>
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <Input name={'state'} label="State" placeholder="Please enter" />
+                                    </div>
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <Input name={'zipCode'} label="Zip Code" placeholder="Please enter" />
+                                    </div>
+                                    <div className="col-span-2 sm:col-span-1">
+                                        <Select label="Time Zone" options={timezoneOptions} name={'timeZone'} />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div>
+                            <Form.Item noStyle shouldUpdate>
+                                {({ getFieldsError }) => {
+                                    const errors = getFieldsError();
+                                    const error = flatten(errors.map(o => o.errors))?.length;
+                                    return <Button disabled={createHooks.pending || error > 0} primary fullWidth onClick={() => form.submit()}>Done</Button>
+                                }}
+                            </Form.Item>
+                        </div>
+                    </Form>
+                </Spin>
+            </Modal>
+        </div>
+    )
+}
+
+export default NewSalon;

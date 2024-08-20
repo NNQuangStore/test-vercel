@@ -1,0 +1,11 @@
+import React from 'react'
+
+const DeleteSM = () => {
+  return (
+    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M12.3969 16L12.9464 5.24243H3.05774L3.6073 16H12.3969ZM7 1.2633L3.46957 0L3 1.2633L13 4.66667L13.4696 3.40336L10.0977 2.36661L10.4734 1.35583L7.37565 0.251826L7 1.2633ZM5.69304 6.95654L4.60156 7.01359L5.00156 14.6087L6.09374 14.5517L5.69304 6.95654ZM8.62591 6.9795H7.53374V14.5858H8.62591V6.9795ZM10.4666 6.95654L11.5581 7.01359L11.1581 14.6087L10.0659 14.5517L10.4666 6.95654Z" fill="#10154C" />
+    </svg>
+  )
+}
+
+export default DeleteSM;

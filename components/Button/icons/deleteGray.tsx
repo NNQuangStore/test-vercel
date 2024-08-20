@@ -1,0 +1,12 @@
+
+import React from 'react'
+
+const DeleteGray = () => {
+    return (
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fillRule="evenodd" clipRule="evenodd" d="M12.0639 16L12.6134 5.24243H2.72473L3.2743 16H12.0639ZM6.66699 1.2633L3.13656 0L2.66699 1.2633L12.667 4.66667L13.1366 3.40336L9.76473 2.36661L10.1404 1.35583L7.04265 0.251826L6.66699 1.2633ZM5.36003 6.95654L4.26855 7.01359L4.66855 14.6087L5.76073 14.5517L5.36003 6.95654ZM8.2929 6.9795H7.20073V14.5858H8.2929V6.9795ZM10.1336 6.95654L11.2251 7.01359L10.8251 14.6087L9.7329 14.5517L10.1336 6.95654Z" fill="#10154C" />
+        </svg>
+    )
+}
+
+export default DeleteGray;

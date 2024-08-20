@@ -1,0 +1,13 @@
+.custom-dots li {
+    width: 50px !important;
+    height: 6px !important;
+    background-color: #99999992;
+    margin: 0 4px !important;
+    border-radius: 2px !important;
+    transition: all 0.3s;
+    margin-bottom: 40px !important;
+}
+
+.custom-dots li.slick-active {
+    background-color: white !important;
+}

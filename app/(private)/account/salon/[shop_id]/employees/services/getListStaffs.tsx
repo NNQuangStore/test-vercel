@@ -1,0 +1,57 @@
+import { paramsPasser, request } from "@/request";
+import useSWR, { SWRResponse } from "swr";
+
+const key = '/api/v1/admin/staff';
+export type IApiGetListStaffParams = {
+  page: number;
+  pageSize: number;
+};
+
+export interface IStaffItem {
+  id: number;
+  firstName: string;
+  lastName: string;
+  positionName: string;
+  totalReview: number;
+  totalStar: number;
+  staffUuid: string;
+  phone: string;
+  email: string;
+  type: number;
+  value: number;
+  turn: number;
+  isLockedin: boolean;
+  pin: number;
+  timeUpdateTurn: number;
+  sortTurn: number;
+  isBusy: boolean;
+  saleToday: number;
+  totalTip: number;
+  totalAppointment: number;
+  totalBonus: number;
+  totalPartial: number;
+  indexClockInStaff: number;
+  clockInTimeCheck: number;
+  totalTicket: number;
+  strClockInTime: string;
+  strLstTimeService: string;
+  ticketNumbers: any[];
+}
+
+export const useGetListStaff = (shopId: string, params: IApiGetListStaffParams): SWRResponse<IStaffItem[], any, any> => {
+  return useSWR(key + shopId + paramsPasser(params), async () => {
+    try {
+      const res = await request('GET', key + '?' + paramsPasser(params), null, shopId);
+      if (res.ok) {
+        const response: IStaffItem[] = await res.json();
+        if (response) {
+          return response;
+        }
+        return [];
+      }
+      return [];
+    } catch (error) {
+      return [];
+    }
+  });
+};
