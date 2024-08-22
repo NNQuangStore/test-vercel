@@ -22,6 +22,7 @@
     "react": "^18",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18",
+    "react-quill": "^2.0.0",
     "react-text-mask": "^5.5.0",
     "styled-components": "^6.1.12",
     "swr": "^2.2.5",

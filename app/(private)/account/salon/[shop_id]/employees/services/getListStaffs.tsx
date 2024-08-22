@@ -1,14 +1,14 @@
 import { paramsPasser, request } from "@/request";
 import useSWR, { SWRResponse } from "swr";
 
-const key = '/api/v1/admin/staff';
+const key = "/api/v1/admin/staff";
 export type IApiGetListStaffParams = {
   page: number;
   pageSize: number;
 };
 
 export interface IStaffItem {
-  id: number;
+  id: number | string;
   firstName: string;
   lastName: string;
   positionName: string;
@@ -36,12 +36,23 @@ export interface IStaffItem {
   strClockInTime: string;
   strLstTimeService: string;
   ticketNumbers: any[];
+  dob: string;
+  createDate: string;
+  salary: string;
 }
 
-export const useGetListStaff = (shopId: string, params: IApiGetListStaffParams): SWRResponse<IStaffItem[], any, any> => {
+export const useGetListStaff = (
+  shopId: string,
+  params: IApiGetListStaffParams
+): SWRResponse<IStaffItem[], any, any> => {
   return useSWR(key + shopId + paramsPasser(params), async () => {
     try {
-      const res = await request('GET', key + '?' + paramsPasser(params), null, shopId);
+      const res = await request(
+        "GET",
+        key + "?" + paramsPasser(params),
+        null,
+        shopId
+      );
       if (res.ok) {
         const response: IStaffItem[] = await res.json();
         if (response) {

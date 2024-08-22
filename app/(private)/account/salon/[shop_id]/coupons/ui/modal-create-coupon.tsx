@@ -19,24 +19,25 @@ import { IApiCreateCouponBodyData, useCreateCoupon } from '../services/createCou
 import { COUPON_DISCOUNT_TYPE } from '../services/getListCouponByShop';
 import ExpireDatePicker from './ExpireDatePicker';
 import ImageHandler from './image-handler';
-const classDatePickerCustom:string =
+const classDatePickerCustom: string =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border !border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
 
 type Ref = {
-  open: (onCreated: (res: any) => void) => void;
+  open: (onCreated: (res: any) => void, mutate?: () => void) => void;
   close: () => void;
 };
 type Props = {
-  type: 'HOLIDAY_AUTO';
-  mutate: () => void;
+  type: string;
+  mutate?: () => void;
 };
 export const useModalCreateCoupon = () => useRef<Ref>(null);
-const ModalCreateCoupon = forwardRef<Ref, Props>(({ type, mutate }, ref) => {
+const ModalCreateCoupon = forwardRef<Ref, Props>(({ type, mutate = () => undefined }, ref) => {
   const context = useSalonContext();
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
   const [form] = Form.useForm<CouponFormValues>();
   const callBack = useRef<(res: any) => void>(() => undefined);
+  const mutateRef = useRef<() => void>(() => undefined);
   const createHooks = useCreateCoupon(context.data?.id?.toString() || '');
 
   const onFinish = async (values: CouponFormValues) => {
@@ -63,13 +64,16 @@ const ModalCreateCoupon = forwardRef<Ref, Props>(({ type, mutate }, ref) => {
       const res = await createHooks.call(body);
       callBack.current(res);
       mutate();
+      mutateRef.current();
       handleClose();
     } catch (error) { }
   };
 
   useImperativeHandle(ref, () => ({
-    open: (cb) => {
+    open: (cb, mutate?: () => void) => {
       callBack.current = cb;
+      if (mutate)
+        mutateRef.current = mutate;
       form.resetFields();
       setOpen(true);
     },

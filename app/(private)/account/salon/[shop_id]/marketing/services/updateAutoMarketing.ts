@@ -1,23 +1,10 @@
 import { IArgumentType, request } from "@/request";
-import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
-
-export interface IApiUpdateAutoMarketingBodyItem {
-  autoSmsType: string;
-  contentSms: string;
-  couponId: number;
-  createDate: string;
-  id: number;
-  isSentCoupon: boolean;
-  preSentSmsDay: number;
-  shopId: number;
-  status: number;
-  updateDate: string;
-}
+import { IAllAutoMarketingItem } from "./getAllAutoMarketing";
 
 const key = '/api/v1/marketing/update-auto-marketing';
 export const useUpdateAutoMarketing = (shopId: string) => {
-  const swrData = useSWRMutation(shopId ? key + shopId : null, async (_key, { arg }: IArgumentType<IApiUpdateAutoMarketingBodyItem[]>) => {
+  const swrData = useSWRMutation(shopId ? key + shopId : null, async (_key, { arg }: IArgumentType<IAllAutoMarketingItem[]>) => {
     try {
       const res = await request('POST', key, arg, shopId);
       if (res.ok) {

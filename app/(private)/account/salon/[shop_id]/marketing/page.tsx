@@ -5,18 +5,21 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { TABS_TAB_KEY } from "./ui/constant";
 import AutoTab from "./ui/AutoTab";
 import HolidayTab from "./ui/HolidayTab";
+import { PageHeader } from "@/components/Header/page-header";
+import { EmailCampaignTab } from "./ui/EmailTab";
+import { SmsCampaignTab } from "./ui/SmsTab";
 
 const items: ItemCustomTabsProps[] = [
   {
     key: TABS_TAB_KEY.SMS_TAB,
     label: "SMS Campaign",
-    children: "SMS Campaign Content",
+    children: <SmsCampaignTab/>,
     icon: "tabSms",
   },
   {
     key: TABS_TAB_KEY.EMAIL_TAB,
     label: "Email Campaign",
-    children: "Email Campaign Content",
+    children: <EmailCampaignTab/>,
     icon: "tabMail",
   },
   {
@@ -45,18 +48,12 @@ export default function Page() {
 
   return (
     <div className="p-6 bg-primary-bg-0">
-      <div className="flex gap-4">
-        <div className="h-9 flex items-center">
-          <Icon type="arrowLeftBackpage" />
-        </div>
-        <div className="flex flex-col gap-1">
-          <div className="text-text-5 font-semibold text-[24px]">
-            Citron Organic Nail Lounge Salon
-          </div>
-          <div className="text-text-4 font-semibold text-base">Marketing</div>
-        </div>
-      </div>
-      <div className="mt-6 px-6 pb-12 bg-neutral-1">
+      <PageHeader
+      title="Citron Organic Nail Lounge Salon"
+      subtitle="Marketing"
+      className="flex pl-0 !pt-0 ml-0"
+      />
+      <div className="px-6 pb-12 bg-neutral-1">
         <Tabs activeKey={tab} items={items} onChange={handleTabChange} />
       </div>
     </div>

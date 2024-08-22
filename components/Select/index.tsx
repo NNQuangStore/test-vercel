@@ -13,6 +13,7 @@ interface Props extends SelectProps {
   requiredMessage?: string;
   error?: string;
   label?: string;
+  fullWidth?: boolean;
 }
 
 const Select = ({
@@ -22,6 +23,7 @@ const Select = ({
   requiredMessage,
   error,
   label,
+  fullWidth,
   ...props
 }: Props) => {
   const _rule = useMemo(() => {
@@ -44,7 +46,7 @@ const Select = ({
               setFieldsValue({ [name]: newValue || "" });
             };
             return (
-              <div className="flex flex-col">
+              <div className={`flex flex-col ${fullWidth ? "w-full": ''}`}>
                 {label && (
                   <p className={labelStyle}>
                     {label}
@@ -79,7 +81,7 @@ const Select = ({
   }
 
   return (
-    <div className="flex flex-col">
+    <div className={`flex flex-col ${fullWidth ? "w-full": ''}`}>
       {label && (
         <p className={labelStyle}>
           {label}

@@ -1,24 +1,23 @@
 import { Form } from 'antd';
 import { Rule } from 'antd/es/form';
-import React, { useMemo, useState } from 'react';
-import IconForInput, { ITypeIconInput } from './icons';
-import { ErrorText, getInputStyle, labelStyle } from './styles';
+import { useMemo } from 'react';
 import MaskedInput from 'react-text-mask';
 import { createNumberMask } from 'text-mask-addons';
-const mask = createNumberMask({
-  prefix: '',
-  suffix: '', // This will put the dollar sign at the end, with a space.
-  allowDecimal: false,
-});
+import IconForInput, { ITypeIconInput } from './icons';
+import { ErrorText, getInputStyle, labelStyle } from './styles';
 
-const PureInput = ({ value, onChange = () => undefined, ...props }: any) => (
-  <MaskedInput
-    {...props}
-    mask={mask}
-    value={value || ''}
-    onChange={e => onChange(+(e.target.value || ''))}
-  />
-)
+const PureInput = ({ value, onChange = () => undefined, prefix = '', suffix = '', ...props }: any) => {
+  const mask = useMemo(() => createNumberMask({ prefix, suffix, allowDecimal: false }), [prefix, suffix]);
+  return (
+    <MaskedInput
+      {...props}
+      mask={mask}
+      value={value || ''}
+      onChange={e => onChange(+(e.target.value || '')?.replace(/[^0-9]/g, ''))}
+    />
+  );
+}
+
 const { Item } = Form;
 
 type Props = {
@@ -33,11 +32,13 @@ type Props = {
   prefixIcon?: ITypeIconInput;
   value?: number;
   onChange?: (value?: number) => void;
+  prefix?: string;
+  suffix?: string;
 };
 
 const NumberInput = ({
-  prefixIcon, name, rules = [], required, requiredMessage, error, label, placeholder = '(000) 000-0000', disabled,
-  value, onChange = () => undefined,
+  prefixIcon, name, rules = [], required, requiredMessage, error, label, placeholder = 'Please enter', disabled,
+  value, onChange = () => undefined, prefix, suffix
 }: Props) => {
 
   const _rule = useMemo(() => {
@@ -61,6 +62,8 @@ const NumberInput = ({
                     type={"text"}
                     placeholder={placeholder}
                     disabled={disabled}
+                    prefix={prefix}
+                    suffix={suffix}
                   />
                 </Item>
               </div>
@@ -86,6 +89,8 @@ const NumberInput = ({
           disabled={disabled}
           value={value}
           onChange={onChange}
+          prefix={prefix}
+          suffix={suffix}
         />
       </div>
       {error && <ErrorText msg={error} />}

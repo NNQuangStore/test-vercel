@@ -36,7 +36,7 @@ const AreaSuggestInputCustom: React.FC<Props> = ({
 
   const onChooseSuggest = (suggest: string) => {
     // @ts-ignore
-    const selectionStart = inputRef.current?.selectionStart || value.length;
+    const selectionStart = inputRef.current?.selectionStart || value?.length || 0;
     inputRef.current?.focus();
     const arr = value?.split('') || [];
     arr.splice(selectionStart, 0, suggest);

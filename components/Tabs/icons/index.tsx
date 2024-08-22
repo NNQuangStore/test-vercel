@@ -6,6 +6,9 @@ import TabMail from "./tabMail";
 import TabSms from "./tabSms";
 import TabHoliday from "./tabHoliday";
 import TabAutoSend from "./tabAutoSend";
+import TabReminderBooking from "./tabReminderBooking";
+import TabSettingReminderBooking from "./tabSettingReminderBooking";
+import TabProductsAttached from "./tabProductsAttached";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -17,6 +20,9 @@ export const dataIcons = {
   tabSms: TabSms,
   tabHoliday: TabHoliday,
   tabAutoSend: TabAutoSend,
+  tabReminderBooking: TabReminderBooking,
+  tabSettingReminderBooking: TabSettingReminderBooking,
+  tabProductsAttached: TabProductsAttached,
 };
 
 type IResult = {

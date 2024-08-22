@@ -3,8 +3,8 @@ import useSWR, { SWRResponse } from "swr";
 import { ICouponItem } from "./getListCouponByShop";
 
 const key = '/api/v1/coupon/listByType';
-export const useGetListCouponByType = (shopId: string, type: 'HOLIDAY_AUTO'): SWRResponse<ICouponItem[]> => {
-  const swrData = useSWR(shopId ? (key + shopId) : null, async () => {
+export const useGetListCouponByType = (shopId: string, type: string): SWRResponse<ICouponItem[]> => {
+  const swrData = useSWR((!type || !shopId) ? null : (key + shopId), async () => {
     const _key = key + '?type=' + type;
     try {
       const res = await request('GET', _key, null, shopId);

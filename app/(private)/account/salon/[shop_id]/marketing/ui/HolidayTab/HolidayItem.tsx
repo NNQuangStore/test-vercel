@@ -6,11 +6,13 @@ import { IApiUpdateAutoHolidayBodyItem } from '../../services/updateAutoHoliday'
 import SendCouponInput from './SendCouponInput';
 import { labelStyle } from '@/components/Input/styles';
 import AreaInputSuggest from '@/components/Input/AreaSuggestionInput';
+import moment from 'moment';
 const classDatePickerCustom =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border !border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
 export interface IUIMarketingHolidayItem extends Omit<IApiUpdateAutoHolidayBodyItem, 'sendTime'> {
   sendTime: Dayjs;
   name: string;
+  startTime: Dayjs;
   sendCoupon: boolean;
 };
 
@@ -24,8 +26,8 @@ type Props = {
 const HolidayItem = ({ name, value, coupons = [], onCreateCoupon }: Props) => {
   return (
     <div className='flex flex-col gap-4 border border-border-3 rounded-[5px] overflow-hidden'>
-      <div className="px-4 flex bg-primary-bg-1 h-[56px] items-center">
-        <p className='flex-1 text-lg font-semibold uppercase'>{value?.name || '--'}</p>
+      <div className="px-4 flex bg-primary-bg-2 h-[56px] items-center">
+        <p className='flex-1 text-lg font-semibold uppercase'>{value?.name || '--'} <span className='flex-1 text-[14px] text-text-4 font-semibold uppercase'>({value?.startTime?.format('MMM Do') || ''})</span></p>
         <div className='flex items-center gap-6'>
           <Form.Item noStyle name={[name, 'active']}>
             <Switch label='Active' className='flex-row-reverse' />

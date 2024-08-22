@@ -22,6 +22,7 @@ import BackPage from "./backpage";
 import Setting from "./setting";
 import EditWhite from "./editWhite";
 import DeleteSM from "./deleteSM";
+import Reset from "./reset";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -40,6 +41,7 @@ export const dataIcons = {
   password: Password,
   sms: SMS,
   copy: Copy,
+  copySecondary: () => <Copy fill="#05BBA5" />,
   report: Report,
   search: Search,
   groupPeople: GroupPeople,
@@ -50,6 +52,7 @@ export const dataIcons = {
   backPage: BackPage,
   backPageWhite: () => <BackPage fill="#fff" />,
   setting: Setting,
+  reset: Reset,
 };
 
 type IResult = {

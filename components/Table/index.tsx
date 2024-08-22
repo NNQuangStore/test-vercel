@@ -26,14 +26,16 @@ enum TableActionEnum {
   statistics = "statistics",
   copy = "copy",
   visible = "visible",
+  custom = "custom",
 }
 type TypeActionKeys = keyof typeof TableActionEnum;
 
 export type ITableAction<ModalRecord = any> = {
-  withLink?: (record: ModalRecord) => ({ pathname: string, query?: any });
+  withLink?: (record: ModalRecord) => { pathname: string; query?: any };
   params?: string;
   type: TypeActionKeys;
   onClick?: (record: ModalRecord) => void; // Updated to include onClick handler
+  component?: (record: ModalRecord) => React.ReactNode;
 };
 
 export type RowPerPageOption = {
@@ -55,13 +57,16 @@ const tableTheme = {
     },
   },
 };
-const rowClassName = (_: unknown, index: number) => index % 2 === 0 ? "bg-white" : "bg-neutral-3";
+const rowClassName = (_: unknown, index: number) =>
+  index % 2 === 0 ? "bg-white" : "bg-neutral-3";
 interface Props extends TableProps {
   data?: TableProps["dataSource"];
   columns?: TableProps["columns"];
   pagination?: TableProps["pagination"];
   scroll?: TableProps["scroll"];
   actions?: ITableAction[];
+  rowSelection?: TableProps["rowSelection"];
+  rowKey?: TableProps["rowKey"];
 }
 
 const Table = ({
@@ -70,43 +75,47 @@ const Table = ({
   actions,
   pagination,
   scroll,
+  rowSelection,
+  rowKey,
   ...props
 }: Props) => {
   const [currentPageSize, setCurrentPageSize] = useState(10);
 
-  const renderAction = ({ type, onClick, withLink }: ITableAction, record: any) => {
+  const renderAction = (
+    { type, onClick, withLink, component }: ITableAction,
+    record: any
+  ) => {
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation(); // Correctly stop event propagation
       onClick && onClick(record);
     };
 
-    if (withLink && type === 'edit') {
+    if (withLink && type === "edit") {
       const { pathname, query } = withLink(record);
       return (
-        <Link href={{ pathname, query, }}>
+        <Link href={{ pathname, query }}>
           <Button ghost icon="edit" />
         </Link>
-      )
+      );
     }
 
     switch (type) {
       case "edit":
-        return <Button ghost icon="edit" onClick={(e) => handleClick(e)} />;
+        return <Button ghost icon="edit" onClick={handleClick} />;
       case "delete":
-        return <Button danger icon="delete" onClick={(e) => handleClick(e)} />;
+        return <Button danger icon="delete" onClick={handleClick} />;
       case "visible":
-        return <Button success icon="show" onClick={(e) => handleClick(e)} />;
+        return <Button success icon="show" onClick={handleClick} />;
       case "pinCode":
-        return (
-          <Button neutral icon="password" onClick={(e) => handleClick(e)} />
-        );
+        return <Button neutral icon="password" onClick={handleClick} />;
       case "sms":
-        return <Button purple icon="sms" onClick={(e) => handleClick(e)} />;
+        return <Button purple icon="sms" onClick={handleClick} />;
       case "copy":
-        return <Button purple icon="copy" onClick={(e) => handleClick(e)} />;
+        return <Button purple icon="copy" onClick={handleClick} />;
       case "statistics":
-        return <Button neutral icon="report" onClick={(e) => handleClick(e)} />;
-
+        return <Button neutral icon="report" onClick={handleClick} />;
+      case "custom":
+        return component ? component(record) : null;
       default:
         return null;
     }
@@ -176,6 +185,8 @@ const Table = ({
         pagination={combinedPaginationConfig}
         scroll={scroll}
         rowClassName={rowClassName}
+        rowSelection={rowSelection}
+        rowKey={rowKey}
       />
     </ConfigProvider>
   );

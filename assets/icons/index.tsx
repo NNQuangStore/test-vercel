@@ -8,6 +8,10 @@ import largeAccountIcon from "./largeAccountIcon";
 import increaseIcon from "./increaseIcon";
 import decreaseIcon from "./decreaseIcon";
 import redCirclePerson from "./redCirclePerson";
+import eyeShow from "./eyeShow";
+import onlineICon from "./onlineICon";
+import instoreIcon from "./instoreIcon";
+import OnlineICon from "./onlineICon";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -23,6 +27,10 @@ export const dataIcons = {
   increaseIcon,
   decreaseIcon,
   redCirclePerson,
+  eyeShow,
+  onlineICon,
+  onlineIConSecondary: () => <OnlineICon fill="#007185" />,
+  instoreIcon,
 };
 
 type IResult = {

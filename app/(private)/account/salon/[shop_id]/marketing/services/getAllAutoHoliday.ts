@@ -26,6 +26,7 @@ export const mappingFormData = (response: IAutoHolidayConfigItem[]) => response.
     couponId: o.couponId,
     id: o.id,
     sendTime: dayjs(o.sendTime),
+    startTime: dayjs(o.startDate),
     name: o.name,
     sendCoupon: !!o.couponId,
   } as IUIMarketingHolidayItem)
