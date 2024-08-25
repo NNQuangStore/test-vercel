@@ -4,6 +4,9 @@ import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Select from "@/components/Select";
 import Table from "@/components/Table";
+import TimePeriodSelector, {
+  TimePeriodType,
+} from "@/components/TimePeriodSelector";
 import { Form, TablePaginationConfig } from "antd";
 import { ColumnsType } from "antd/es/table";
 
@@ -197,6 +200,12 @@ export default function Page() {
       title: "Staff",
       dataIndex: "staff",
       key: "staff",
+      render: (staff) => (
+        <div className="flex gap-2 items-center">
+          <Icon type="redCirclePerson" />
+          <span>{staff}</span>
+        </div>
+      ),
     },
     {
       title: "Amount",
@@ -236,7 +245,9 @@ export default function Page() {
       key: "status",
       render: (status: "Online" | "In-Store") => (
         <div className="flex items-center gap-[6px]">
-          <Icon type={status === "Online" ? "onlineIConSecondary" : "instoreIcon"} />
+          <Icon
+            type={status === "Online" ? "onlineIConSecondary" : "instoreIcon"}
+          />
           <div className="text-success-1 font-medium whitespace-nowrap">
             {status}
           </div>
@@ -258,6 +269,11 @@ export default function Page() {
   const onEdit = () => {};
   const onDelete = () => {};
 
+  const handleTimeChange = (date: string | string[], type?: TimePeriodType) => {
+    console.log("date", date);
+    console.log("type", type);
+  };
+
   return (
     <div className="px-[50px] py-10 bg-primary-bg-0">
       <div className="flex justify-between items-start">
@@ -276,7 +292,8 @@ export default function Page() {
         </div>
 
         <div className="flex gap-6 items-center">
-          {/* time here */}
+          {/* time filter here */}
+          <TimePeriodSelector onChange={handleTimeChange} />
           <Button icon="export" secondary>
             Export
           </Button>

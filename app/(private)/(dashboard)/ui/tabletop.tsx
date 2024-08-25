@@ -24,8 +24,6 @@ const TableTop: React.FC<TableTopProps> = ({ data }) => {
         pagination={false}
         //@ts-ignore
         data={data}
-        scroll={{ x: 2000 }}
-        actions={[{ type: "edit" }, { type: "delete" }, { type: "pinCode" }]}
         columns={[
           {
             title: "Salon Name",
@@ -39,16 +37,6 @@ const TableTop: React.FC<TableTopProps> = ({ data }) => {
             dataIndex: "businessName",
             key: "businessName",
             className: "text-link font-medium",
-            // render: (text, record) => (
-            //   <Link href={`/shop/${record.index}`}>{text}</Link>
-            // ),
-          },
-          { title: "Phone", dataIndex: "phone", key: "phone", width: 200 },
-          { title: "Email", dataIndex: "email", key: "email", width: 200 },
-          {
-            title: "Address",
-            dataIndex: "address",
-            key: "address",
           },
           {
             title: "Transactions",

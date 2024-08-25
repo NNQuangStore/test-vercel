@@ -2,10 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 
-import {
-  LeftOutlined,
-  RightOutlined
-} from "@ant-design/icons";
+import { LeftOutlined, RightOutlined } from "@ant-design/icons";
 import { Button, Layout, Menu, MenuProps } from "antd";
 import { Poppins } from "next/font/google";
 import { useParams, usePathname, useRouter } from "next/navigation";
@@ -14,11 +11,10 @@ import SalonContextProvider from "../services/useDetailContext";
 
 const { Content, Sider } = Layout;
 
-
 const poppins = Poppins({
-  weight: '500',
-  subsets: ['latin']
-})
+  weight: "500",
+  subsets: ["latin"],
+});
 
 type MenuItem = Required<MenuProps>["items"][number];
 
@@ -27,28 +23,33 @@ function getItem(
   key: React.Key,
   icon?: React.ReactNode,
   children?: MenuItem[],
-  disabled?: boolean,
+  disabled?: boolean
 ): MenuItem {
   return {
     key,
     icon,
     children,
     label,
-    disabled
+    disabled,
   } as MenuItem;
 }
 const items: MenuItem[] = [
   getItem("Salon Information", "", NavIcon.InfoIcon),
-  getItem("Employees", "employees", NavIcon.StaffIcon, undefined, true),
+  getItem("Employees", "employees", NavIcon.StaffIcon),
   getItem("Customers", "customers", NavIcon.CustomerIcon),
   getItem("Coupons", "coupons", NavIcon.CouponIcon),
-  getItem("Gift Cards", "gift-cards", NavIcon.GiftCardIcon, undefined, true),
+  getItem("Gift Cards", "gift-cards", NavIcon.GiftCardIcon),
   getItem("Marketing", "marketing", NavIcon.MarketingIcon),
   getItem("Promotion", "promotion", NavIcon.PromotionIcon, undefined, true),
   getItem("Reminder Booking", "reminder-booking", NavIcon.ReminderBookingIcon),
   getItem("Setting", "setting", NavIcon.SettingIcon),
 ];
-const navStyle = { ...poppins.style, height: "100%", borderRight: 0, background: 'transparent' };
+const navStyle = {
+  ...poppins.style,
+  height: "100%",
+  borderRight: 0,
+  background: "transparent",
+};
 const MenuNav = () => {
   const { shop_id = "" } = useParams();
   const router = useRouter();
@@ -86,7 +87,7 @@ const MenuNav = () => {
       className="side-bar-items"
       onClick={(e) => router.push(`/account/salon/${shop_id}/${e.key}`)}
     />
-  )
+  );
 };
 
 export default function PageLayout({
@@ -101,7 +102,7 @@ export default function PageLayout({
   };
 
   return (
-    <Layout>
+    <Layout className="h-[calc(100vh-64px)]">
       <Sider
         width={240}
         collapsible
@@ -110,21 +111,19 @@ export default function PageLayout({
         trigger={null}
         className="ant-custom-sidebar !bg-[#18191B]"
       >
+        <div className="absolute top-4 -right-4 z-10">
+          <Button
+            shape="circle"
+            icon={collapsed ? <RightOutlined /> : <LeftOutlined />}
+            onClick={toggleSidebar}
+            className="bg-white text-black shadow-lg hover:bg-gray-100 rounded-full"
+          />
+        </div>
         <MenuNav />
       </Sider>
-      <Layout className="pt-0">
-        <Button
-          shape="circle"
-          icon={collapsed ? <RightOutlined /> : <LeftOutlined />}
-          onClick={toggleSidebar}
-          className="bg-white text-black shadow-lg hover:bg-gray-100 rounded-full absolute top-4 -left-3 z-10"
-        />
-        <Content className="-mt-8">
-          <SalonContextProvider>
-            {children}
-          </SalonContextProvider>
-        </Content>
-      </Layout>
+      <Content className="flex-1 overflow-auto">
+        <SalonContextProvider>{children}</SalonContextProvider>
+      </Content>
     </Layout>
   );
 }

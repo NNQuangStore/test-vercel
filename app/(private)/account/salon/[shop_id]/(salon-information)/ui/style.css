@@ -1,0 +1,82 @@
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner {
+    background-color: white !important;
+    border-radius: 50px !important;
+    color: #2D79C4 !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner::before {
+    background-color: #2D79C4 !important;
+    border-radius: 50px !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner {
+    background-color: white !important;
+    border-radius: 50px !important;
+    color: #2D79C4 !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner {
+    background-color: white !important;
+    border-radius: 50px !important;
+    color: #2D79C4 !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner {
+    color: #2D79C4 !important;
+}
+
+.createDateRangePicker .ant-picker-cell-range-start.ant-picker-cell-range-end.ant-picker-cell-today .ant-picker-cell-inner::before {
+    background-color: transparent !important;
+    border-radius: 50px !important;
+    color: black !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::before {
+    border-color: #2D79C4 !important;
+    border-radius: 50px !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-start:not(.ant-picker-cell-range-start-single)::before,
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-in-range::before,
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-end:not(.ant-picker-cell-range-end-single)::before,
+.createDateRangePicker .ant-picker-time-panel-column>li.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner {
+    background: #2D79C4 !important;
+    height: 25px !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-start:not(.ant-picker-cell-range-start-single)::before {
+    inset-inline-start: 0% !important;
+    border-top-left-radius: 50px !important;
+    border-bottom-left-radius: 50px !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-range-end:not(.ant-picker-cell-range-end-single)::before {
+    inset-inline-end: 0% !important;
+    border-top-right-radius: 50px !important;
+    border-bottom-right-radius: 50px !important;
+}
+
+.createDateRangePicker .ant-picker-cell-in-view.ant-picker-cell-in-range .ant-picker-cell-inner {
+    color: white !important;
+}
+
+.createDateRangePicker .ant-picker-range-arrow {
+    display: none !important;
+}
+
+.createDateRangePicker .ant-picker-presets ul {
+    padding: 0px !important;
+}
+
+.createDateRangePicker .ant-picker-presets li {
+    padding: 8px 8px !important;
+    margin: 0px !important;
+    border-radius: 0px !important;
+    color: #5A6271 !important;
+}
+
+.createDateRangePicker .ant-picker-presets li:hover {
+    background: #2D79C4 !important;
+    color: white !important;
+    font-weight: 600 !important;
+}

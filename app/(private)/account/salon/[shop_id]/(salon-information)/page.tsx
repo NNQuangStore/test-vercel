@@ -51,6 +51,7 @@ export default function Page() {
         style={{
           backgroundColor: colorsSet["salon-sub-sibar-bg"],
           padding: "16px",
+          overflowY: "auto"
         }}
       >
         {/* Sub-bar components */}
@@ -70,9 +71,12 @@ export default function Page() {
         />
         <SubBarIncomeInfo
           totalIncome={259765.24}
-          thisWeekEarned={1000000}
-          salary={2000000}
-          fees={5000}
+          cardFee={1000000}
+          creditCard={2000000}
+          cash={1000000}
+          giftCard={1000000}
+          loyalty={2000000}
+          other={1229898}
         />
       </Layout.Sider>
       <Layout.Content style={{ flex: "1", overflowY: "auto" }}>
@@ -82,6 +86,7 @@ export default function Page() {
             statisticsData={mockupDataStatistic}
             onAddEmployee={() => undefined}
             onAddCustomer={() => undefined}
+            onChangeDateRangePicker={() => undefined}
           />
           <EmployeeList />
         </div>

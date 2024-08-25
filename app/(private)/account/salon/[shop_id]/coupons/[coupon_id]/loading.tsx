@@ -1,3 +1,5 @@
+import { LoadingLayout } from "@/app/(private)/loading";
+
 export default function Loading() {
-  return <div>loading...</div>;
+  return <LoadingLayout />;
 }

@@ -70,10 +70,11 @@
 }
 
 .bg-gradient-01 {
-  background: var(--Gradient-01, linear-gradient(90deg, #0051CD 0%, #3E89FC 100%));
+  background: var(
+    --Gradient-01,
+    linear-gradient(90deg, #0051cd 0%, #3e89fc 100%)
+  );
 }
-
-
 
 /* #region ANT RADIO */
 .ant-radio-custom.ant-radio-wrapper {
@@ -102,14 +103,12 @@
   display: none;
 }
 
-.ant-radio-custom.ant-radio-wrapper span.ant-radio+* {
+.ant-radio-custom.ant-radio-wrapper span.ant-radio + * {
   padding-inline-start: 0px;
   padding-inline-end: 0px;
 }
 
 /* #endregion */
-
-
 
 /* #region ANT TABLE */
 .ant-table-custom.ant-table-wrapper {
@@ -117,8 +116,8 @@
 }
 
 .ant-table-custom.ant-table-wrapper thead.ant-table-thead th.ant-table-cell {
-  border-bottom: 1px solid #CCD4DC;
-  background: #D1E4FF;
+  border-bottom: 1px solid #ccd4dc;
+  background: #d1e4ff;
   height: 48px;
   padding: 6px 8px;
   align-items: center;
@@ -131,12 +130,14 @@
   /* 125% */
 }
 
-.ant-table-custom.ant-table-wrapper thead.ant-table-thead th.ant-table-cell::before {
+.ant-table-custom.ant-table-wrapper
+  thead.ant-table-thead
+  th.ant-table-cell::before {
   bottom: 0;
   height: 100% !important;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td {
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td {
   color: #131921;
   font-size: 14px;
   font-style: normal;
@@ -144,22 +145,22 @@
   line-height: 22px;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td.text-link {
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td.text-link {
   color: #007185;
   font-weight: 500;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td.text-link:hover {
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td.text-link:hover {
   text-decoration: underline;
   cursor: pointer;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td.text-bold {
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td.text-bold {
   color: #131921;
   font-weight: 600;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td .tag {
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag {
   display: inline-flex;
   padding: 4px 8px;
   justify-content: center;
@@ -170,33 +171,33 @@
   font-weight: 500;
   line-height: 22px;
   border-radius: 5px;
-  background: #DAF4F0;
+  background: #daf4f0;
   color: #016764;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td .tag.locked {
-  color: #1C2C3F;
-  background: #D4D7E4;
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.locked {
+  color: #1c2c3f;
+  background: #d4d7e4;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td .tag.purple {
-  color: #845ADF;
-  background: #F2EEFC;
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.purple {
+  color: #845adf;
+  background: #f2eefc;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td .tag.blue {
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.blue {
   color: #007185;
-  background: #F2F7FF;
+  background: #f2f7ff;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td .tag.red {
-  color: #B12704;
-  background: #FDECEF;
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.red {
+  color: #b12704;
+  background: #fdecef;
 }
 
-.ant-table-custom.ant-table-wrapper .ant-table-tbody>tr>td .tag.orange {
-  color: #C45500;
-  background: #FEF4E4;
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.orange {
+  color: #c45500;
+  background: #fef4e4;
 }
 
 .ant-table-custom .ant-pagination {
@@ -219,19 +220,22 @@
 
 /* #endregion*/
 
-.ant-picker.date-picker-custom .ant-picker-input>input {
-  color: #2C333A;
+.ant-picker.date-picker-custom .ant-picker-input > input {
+  color: #2c333a;
   font-size: 1rem;
-  font-weight: 400
+  font-weight: 400;
 }
 
-.ant-upload-wrapper.ant-upload-picture-card-wrapper.coupon-uploader .ant-upload.ant-upload-select {
+.ant-upload-wrapper.ant-upload-picture-card-wrapper.coupon-uploader
+  .ant-upload.ant-upload-select {
   width: 300px;
   height: 300px;
   border-width: 3px;
 }
 
-.ant-upload-wrapper.ant-upload-picture-card-wrapper.coupon-uploader .ant-upload.ant-upload-select .ant-upload {
+.ant-upload-wrapper.ant-upload-picture-card-wrapper.coupon-uploader
+  .ant-upload.ant-upload-select
+  .ant-upload {
   position: relative;
 }
 
@@ -247,7 +251,7 @@
 }
 
 .side-bar-items.ant-menu-dark.ant-menu .ant-menu-item:hover {
-  background: #43454A !important;
+  background: #43454a !important;
   cursor: pointer !important;
 }
 .side-bar-items.ant-menu-dark.ant-menu .ant-menu-item.ant-menu-item-disabled {
@@ -255,7 +259,7 @@
 }
 
 .ant-menu.side-bar-items .ant-menu-item .ant-menu-title-content {
-  color: #B1BAC4;
+  color: #b1bac4;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
@@ -263,12 +267,14 @@
 }
 
 .side-bar-items.ant-menu-dark.ant-menu .ant-menu-item-selected {
-  background: #43454A;
+  background: #43454a;
   border-radius: 0;
 }
 
-.side-bar-items.ant-menu-dark.ant-menu .ant-menu-item-selected .ant-menu-title-content {
-  color: #F0F6FC;
+.side-bar-items.ant-menu-dark.ant-menu
+  .ant-menu-item-selected
+  .ant-menu-title-content {
+  color: #f0f6fc;
 }
 
 .ant-layout-sider.ant-layout-sider-dark.ant-layout-sider-collapsed.ant-custom-sidebar {
@@ -283,4 +289,12 @@
   font-style: normal;
   font-weight: 400;
   line-height: 22px; /* 137.5% */
+}
+.antd-radio-button-custom {
+  border: none !important;
+  font-weight: 500;
+  height: 41px !important;
+}
+.antd-radio-button-custom.ant-radio-button-wrapper-checked {
+  color: white !important;
 }

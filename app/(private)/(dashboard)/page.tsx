@@ -12,13 +12,12 @@ export default function Page() {
     <Layout>
       <Content className="p-4">
         <Stats data={mockupDataStat}/>
-        <div className="flex my-2 max-md:flex-col">
+        <div className="flex flex-wrap">
           <Revenue
             title="Revenue Over Time"
             // @ts-ignore
             data={chartData}
             selectedPeriod="Month"
-            highlightedDataPointIndex={1}
           />
           <Income data={incomeSourcesData}/>
         </div>

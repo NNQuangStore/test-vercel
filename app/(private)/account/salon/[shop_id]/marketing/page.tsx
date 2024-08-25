@@ -8,18 +8,25 @@ import HolidayTab from "./ui/HolidayTab";
 import { PageHeader } from "@/components/Header/page-header";
 import { EmailCampaignTab } from "./ui/EmailTab";
 import { SmsCampaignTab } from "./ui/SmsTab";
-
+import { useSalonContext } from "../../services/useDetailContext";
+import { get } from "lodash";
+const subTitle = {
+  [TABS_TAB_KEY.SMS_TAB]: "SMS Campaign",
+  [TABS_TAB_KEY.EMAIL_TAB]: "Email Campaign",
+  [TABS_TAB_KEY.AUTO_TAB]: "Auto Marketing",
+  [TABS_TAB_KEY.HOLIDAY_TAB]: "Auto Marketing for the Holiday Season",
+}
 const items: ItemCustomTabsProps[] = [
   {
     key: TABS_TAB_KEY.SMS_TAB,
     label: "SMS Campaign",
-    children: <SmsCampaignTab/>,
+    children: <SmsCampaignTab />,
     icon: "tabSms",
   },
   {
     key: TABS_TAB_KEY.EMAIL_TAB,
     label: "Email Campaign",
-    children: <EmailCampaignTab/>,
+    children: <EmailCampaignTab />,
     icon: "tabMail",
   },
   {
@@ -37,6 +44,7 @@ const items: ItemCustomTabsProps[] = [
 ];
 
 export default function Page() {
+  const context = useSalonContext();
   const { shop_id = '' } = useParams();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -49,9 +57,9 @@ export default function Page() {
   return (
     <div className="p-6 bg-primary-bg-0">
       <PageHeader
-      title="Citron Organic Nail Lounge Salon"
-      subtitle="Marketing"
-      className="flex pl-0 !pt-0 ml-0"
+        title={context.data?.companyName + " Salon"}
+        subtitle={"Marketing - " + get(subTitle, [tab], '')}
+        className="flex pl-0 !pt-0 ml-0"
       />
       <div className="px-6 pb-12 bg-neutral-1">
         <Tabs activeKey={tab} items={items} onChange={handleTabChange} />

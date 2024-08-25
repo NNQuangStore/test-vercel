@@ -1,7 +1,11 @@
 import ArrowDown from "@/assets/icons/arrowDown";
 import Switch from "@/components/Switch";
 import Table from "@/components/Table";
+import Dropdown from "antd/es/dropdown";
+import Modal from "antd/es/modal";
+import { MenuInfo } from "rc-menu/lib/interface";
 import React from "react";
+import { dropdownItems, statusOptions } from "../SmsTab/sms-campaign-table";
 
 interface ItemCampaign {
   key: string;
@@ -23,6 +27,28 @@ const EmailCampaignTable: React.FC<EmailCampaignTableProps> = ({
   data,
   onSelectedRowKeys,
 }) => {
+  const showConfirmDialog = (
+    key: string,
+    newStatus: "Sent" | "Pending" | "Cancel"
+  ) => {
+    Modal.confirm({
+      title: `Change Status to ${newStatus}?`,
+      content: `Are you sure you want to change the status to  ${newStatus}?`,
+      onOk: () => {
+        //TODO:
+        console.log(`Status changed to  ${newStatus}`);
+      },
+      onCancel() {
+        //TODO:
+      },
+    });
+  };
+
+  const handleMenuClick = (e: MenuInfo) => {
+    const newStatus = e.key as "Sent" | "Pending" | "Cancel";
+    showConfirmDialog(e.key, newStatus);
+  };
+
   const columns = [
     {
       title: "Title",
@@ -70,28 +96,18 @@ const EmailCampaignTable: React.FC<EmailCampaignTableProps> = ({
       dataIndex: "status",
       key: "status",
       width: 120,
-      render: (status: string) => {
-        switch (status) {
-          case "Sent":
-            return (
-              <div className="tag flex flex-row justify-between">
-                Sent <ArrowDown />
-              </div>
-            );
-          case "Pending":
-            return (
-              <div className="tag orange flex flex-row justify-between">
-                Pending <ArrowDown />
-              </div>
-            );
-          case "Cancel":
-            return (
-              <div className="tag locked  flex flex-row justify-between">
-                Cancel <ArrowDown />
-              </div>
-            );
-        }
-      },
+      render: (status: keyof typeof statusOptions) => (
+        <Dropdown
+          menu={{ items: dropdownItems, onClick: handleMenuClick }}
+          trigger={["click"]}
+        >
+          <div
+            className={`tag ${statusOptions[status].colorClass} flex justify-between`}
+          >
+            {statusOptions[status].label} <ArrowDown />
+          </div>
+        </Dropdown>
+      ),
     },
   ];
 

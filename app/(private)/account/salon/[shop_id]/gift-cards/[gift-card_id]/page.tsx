@@ -2,16 +2,9 @@
 import Icon from "@/assets/icons";
 import Button from "@/components/Button";
 import Table from "@/components/Table";
+import TimePeriodSelector, { TimePeriodType } from "@/components/TimePeriodSelector";
 import { Form, QRCode, TablePaginationConfig } from "antd";
 import { ColumnsType } from "antd/es/table";
-
-type FormType = {
-  staff_name: string;
-  customer_name: string;
-  card_num: string;
-  status: string;
-  amount_spend: string;
-};
 
 type ITicketItem = {
   id: number;
@@ -155,9 +148,9 @@ export default function Page() {
     // call api here or onChange write inside hook get list
   };
 
-  const handleSearch = (data: FormType) => {
-    console.log("data", data);
-    // call api here or onSearch write inside hook get list
+  const handleTimeChange = (date: string | string[], type?: TimePeriodType) => {
+    console.log("date", date);
+    console.log("type", type);
   };
 
   return (
@@ -313,7 +306,7 @@ export default function Page() {
             <div className="text-text-5 text-2xl font-medium">
               HISTORY GIFT CARD
             </div>
-            <div>date filter</div>
+            <TimePeriodSelector onChange={handleTimeChange} />
           </div>
 
           <div>

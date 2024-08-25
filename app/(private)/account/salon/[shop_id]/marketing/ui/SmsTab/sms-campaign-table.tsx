@@ -1,7 +1,11 @@
 import ArrowDown from "@/assets/icons/arrowDown";
 import Switch from "@/components/Switch";
 import Table from "@/components/Table";
+import { colorsSet } from "@/tailwind.config";
+import { Modal } from "antd";
+import Dropdown from "antd/es/dropdown";
 import React from "react";
+import { MenuInfo } from "rc-menu/lib/interface";
 
 interface ItemCampaign {
   key: string;
@@ -16,34 +20,79 @@ interface ItemCampaign {
   status: "Sent" | "Pending" | "Cancel";
   active: boolean;
 }
+
 interface SmsCampainTableProps {
   data: ItemCampaign[];
   onSelectedRowKeys: (selectedRowKeys: React.Key[]) => void;
 }
+
+export const statusOptions = {
+  Sent: {
+    label: "Sent",
+    colorClass: "blue",
+    color: colorsSet["secondary-3"],
+    background: colorsSet["primary-bg-1"],
+  },
+  Pending: {
+    label: "Pending",
+    colorClass: "orange",
+    color: colorsSet["waring-6"],
+    background: colorsSet["waring-5"],
+  },
+  Cancel: {
+    label: "Cancel",
+    colorClass: "locked",
+    color: colorsSet["neutral-6"],
+    background: colorsSet["neutral-5"],
+  },
+};
+
+export const dropdownItems = Object.keys(statusOptions).map((status) => ({
+  label: statusOptions[status as keyof typeof statusOptions].label,
+  key: status,
+  style: {
+    color: statusOptions[status as keyof typeof statusOptions].color,
+    background: statusOptions[status as keyof typeof statusOptions].background,
+    fontWeight: "500",
+    margin: "2px 0px",
+  },
+}));
+
 const SmsCampainTable: React.FC<SmsCampainTableProps> = ({
   data,
   onSelectedRowKeys,
 }) => {
+  const showConfirmDialog = (
+    key: string,
+    newStatus: "Sent" | "Pending" | "Cancel"
+  ) => {
+    Modal.confirm({
+      title: `Change Status to ${newStatus}?`,
+      content: `Are you sure you want to change the status to  ${newStatus}?`,
+      onOk: () => {
+        //TODO:
+        console.log(`Status changed to  ${newStatus}`);
+      },
+      onCancel() {
+        //TODO:
+      },
+    });
+  };
+
+  const handleMenuClick = (e: MenuInfo) => {
+    const newStatus = e.key as "Sent" | "Pending" | "Cancel";
+    showConfirmDialog(e.key, newStatus);
+  };
+
   const columns = [
-    {
-      title: "Title",
-      dataIndex: "title",
-      key: "title",
-      width: 250,
-      render: (text: string) => <span>{text}</span>,
-    },
+    { title: "Title", dataIndex: "title", key: "title", width: 250 },
     {
       title: "Promotion",
       dataIndex: "promotion",
       key: "promotion",
       width: 200,
     },
-    {
-      title: "Customer",
-      dataIndex: "customer",
-      key: "customer",
-      width: 200,
-    },
+    { title: "Customer", dataIndex: "customer", key: "customer", width: 200 },
     {
       title: "SMS Quantity",
       dataIndex: "smsQuantity",
@@ -68,49 +117,26 @@ const SmsCampainTable: React.FC<SmsCampainTableProps> = ({
       key: "createdDate",
       width: 250,
     },
-    {
-      title: "Send Time",
-      dataIndex: "sendTime",
-      key: "sendTime",
-      width: 250,
-    },
+    { title: "Send Time", dataIndex: "sendTime", key: "sendTime", width: 250 },
     {
       title: "Status",
       dataIndex: "status",
       key: "status",
       width: 120,
-      render: (status: string) => {
-        switch (status) {
-          case "Sent":
-            return (
-              <div className="tag flex flex-row justify-between">
-                Sent <ArrowDown />
-              </div>
-            );
-          case "Pending":
-            return (
-              <div className="tag orange flex flex-row justify-between">
-                Pending <ArrowDown />
-              </div>
-            );
-          case "Cancel":
-            return (
-              <div className="tag locked  flex flex-row justify-between">
-                Cancel <ArrowDown />
-              </div>
-            );
-        }
-      },
+      render: (status: keyof typeof statusOptions) => (
+        <Dropdown
+          menu={{ items: dropdownItems, onClick: handleMenuClick }}
+          trigger={["click"]}
+        >
+          <div
+            className={`tag ${statusOptions[status].colorClass} flex justify-between`}
+          >
+            {statusOptions[status].label} <ArrowDown />
+          </div>
+        </Dropdown>
+      ),
     },
   ];
-
-  const onEdit = (record: any) => {
-    console.log("onEdit", record);
-  };
-
-  const onDelete = (record: any) => {
-    console.log("onDelete", record);
-  };
 
   return (
     <div className="py-4">
@@ -121,15 +147,21 @@ const SmsCampainTable: React.FC<SmsCampainTableProps> = ({
         actions={[
           {
             type: "custom",
-            component: (record) => <Switch value={record?.active} />,
+            component: (record: ItemCampaign) => (
+              <Switch value={record?.active} />
+            ),
           },
-          { type: "edit", onClick: onEdit },
-          { type: "delete", onClick: onDelete },
+          {
+            type: "edit",
+            onClick: (record: any) => console.log("onEdit", record),
+          },
+          {
+            type: "delete",
+            onClick: (record: any) => console.log("onDelete", record),
+          },
         ]}
         rowSelection={{
-          onChange(selectedRowKeys, selectedRows, info) {
-            onSelectedRowKeys(selectedRowKeys);
-          },
+          onChange: (selectedRowKeys) => onSelectedRowKeys(selectedRowKeys),
         }}
         rowKey="key"
       />

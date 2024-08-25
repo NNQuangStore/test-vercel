@@ -6,6 +6,8 @@ import StatisticsItemChart, {
 } from "./statistics-item-chart";
 import { mockupChartData } from "@/app/(private)/(dashboard)/ui/stats";
 import { Col } from "antd";
+import DateRangePickerComponent from "./date-range-picker";
+import { Dayjs } from "dayjs";
 
 type StatisticsDataKeys = "employee" | "tickets" | "customer" | "sms_sent";
 
@@ -15,22 +17,27 @@ interface StatisticsProps {
   };
   onAddEmployee: () => void;
   onAddCustomer: () => void;
+  onChangeDateRangePicker: (
+    dates: null | (Dayjs | null)[],
+    dateStrings: string[]
+  ) => void;
 }
 
 const Statistics: React.FC<StatisticsProps> = ({
   statisticsData,
   onAddEmployee,
   onAddCustomer,
+  onChangeDateRangePicker,
 }) => {
   return (
     <div className="mx-auto p-4">
       <div className="flex flex-nowrap justify-between">
         <h2 className="text-xl font-semibold mb-4">Statistics</h2>
-        <div className="flex">
+        <div className="flex gap-2">
+          <DateRangePickerComponent onChange={onChangeDateRangePicker} />
           <Button primary icon="plus" onClick={onAddEmployee}>
             Add Employee
           </Button>
-          <div className="w-2" />
           <Button primary icon="plus" onClick={onAddCustomer}>
             Add Customer
           </Button>
@@ -41,7 +48,7 @@ const Statistics: React.FC<StatisticsProps> = ({
           {Object?.values(statisticsData).map(
             (data: StatisticsItemChartProps, index, arr) => (
               <StatisticsItemChart
-              key={index + data.title}
+                key={index + data.title}
                 title={data.title}
                 value={data.value}
                 chartData={data.chartData}

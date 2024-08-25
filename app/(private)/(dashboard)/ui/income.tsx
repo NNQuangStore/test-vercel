@@ -43,7 +43,7 @@ interface IncomeSourceProps {
 
 const IncomeSources: React.FC<IncomeSourceProps> = ({ data }) => {
   return (
-    <div className="flex flex-col bg-white rounded-sm p-8 lg:min-w-[500px] lg:mr-2 max-lg:m-2">
+    <div className="flex max-lg:flex-1 flex-col bg-white rounded-sm p-8 min-w-[500px] lg:max-w-p[500px] lg:mr-2 m-2">
       <h2 className="text-xl font-semibold mb-4">Income Sources</h2>
       <div className="space-y-4">
         {data.map((source) => (

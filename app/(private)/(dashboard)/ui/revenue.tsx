@@ -43,6 +43,7 @@ const RevenueOverTimeChart: React.FC<RevenueOverTimeChartProps> = ({
   };
 
   const options = {
+    responsive: true,
     interaction: {
       mode: "index",
     },
@@ -188,7 +189,7 @@ const RevenueOverTimeChart: React.FC<RevenueOverTimeChartProps> = ({
   ];
 
   return (
-    <div className="flex flex-1 flex-col bg-chart-outbox-bg rounded-sm p-8 mx-2">
+    <div className="flex flex-[2] min-w-[470px] flex-col bg-chart-outbox-bg rounded-sm p-8 m-2 mr-0">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-semibold">{title}</h2>
         <div className="flex space-x-2 rounded-sm bg-gray-200 p-2">
@@ -246,11 +247,8 @@ const RevenueOverTimeChart: React.FC<RevenueOverTimeChartProps> = ({
           })}
         </div>
       </div>
-
-      <div className="mt-8">
         {/* @ts-ignore */}
         <Line data={data} options={options} plugins={plugins} />
-      </div>
     </div>
   );
 };

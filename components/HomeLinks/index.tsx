@@ -100,7 +100,7 @@ export function HomeLinks() {
 
   return (
     <>
-      <Header className="!bg-gradient-to-r from-[#05BECD] via-[#2A90D5] to-[#7C2BE7] relative">
+      <Header className="!bg-gradient-to-r from-[#05BECD] via-[#2A90D5] to-[#7C2BE7] sticky top-0 z-[1000]">
         <div className=" mx-auto flex items-center justify-between">
           <div className="flex items-center">
             <Image

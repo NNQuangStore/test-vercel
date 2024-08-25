@@ -1,3 +1,5 @@
+import { LoadingLayout } from "../../loading";
+
 export default function Loading() {
-  return <p>Loading...</p>;
+  return <LoadingLayout />;
 }
