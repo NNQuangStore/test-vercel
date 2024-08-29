@@ -1,10 +1,10 @@
-'use client'
+'use client';
 import Switch from '@/components/Switch';
 import Table, { ITableAction } from '@/components/Table';
-import React, { memo, useMemo, useState } from 'react'
+import React, { memo, useMemo } from 'react';
 import PriceSmsModal, { usePriceSmsModalRef } from './PriceSmsModal';
 import useConfirmModal from '@/components/Modal/ConfirmModal/useConfirmModal';
-import { IAccountListItemData, IApiGetAllAccountParams, useGetAllAccount } from '../services/getAllAccount';
+import { IApiGetAllAccountParams, useGetAllAccount } from '../services/getAllAccount';
 import moment from 'moment';
 import { ColumnsType } from 'antd/es/table';
 import { formatPhoneNumber } from '@/utils/format';
@@ -37,6 +37,8 @@ export interface IUITableAccountItem {
   phone: string;
   registerDate: string;
   status: string;
+  businessName: string;
+  salonQuantity: string;
 }
 const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props) => {
   const updateRef = useUpdateAccountRef();
@@ -49,7 +51,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
 
   const accounts: IUITableAccountItem[] = useMemo(() => {
     if (!data?.accounts?.length) return [];
-    const start = (params.page * params.pageSize) - params.pageSize;
+    const start = params.page * params.pageSize - params.pageSize;
     return data?.accounts.map((o, index) => ({
       index: start + index + 1,
       id: o.id,
@@ -58,8 +60,9 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
       phone: o.phone ? formatPhoneNumber(o.phone?.replace('+1', '')) : '--',
       registerDate: moment(o.registerDate).format('MM-DD-YYYY'),
       status: o.status === 1 ? 'active' : '--',
-    } as IUITableAccountItem));
-  }, [data, params])
+      } as IUITableAccountItem)
+    );
+  }, [data, params]);
 
   const [modalRef, modalContext] = useConfirmModal();
 
@@ -73,13 +76,13 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
         setPageLoading(true);
         try {
           await lockAccount.call(record.id);
-        } catch (error) { }
-        finally {
+        } catch (error) {
+        } finally {
           setPageLoading(false);
         }
       },
     });
-  }
+  };
   const onDelete = (record: IUITableAccountItem) => {
     modalRef.current?.openModal({
       title: 'Are you sure want to delete this account?',
@@ -90,8 +93,8 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
         setPageLoading(true);
         try {
           await deleteAccount.call(record.id);
-        } catch (error) { }
-        finally {
+        } catch (error) {
+        } finally {
           setPageLoading(false);
         }
       },
@@ -107,8 +110,8 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
         setPageLoading(true);
         try {
           await resetPassword.call(record.id);
-        } catch (error) { }
-        finally {
+        } catch (error) {
+        } finally {
           setPageLoading(false);
         }
       },
@@ -118,31 +121,52 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
   const onSmsModal = (record: IUITableAccountItem) => priceSMSRef.current?.open(record.id, record);
   const onEdit = (record: IUITableAccountItem) => updateRef.current?.open(record.id);
 
-  const headers: ColumnsType<IUITableAccountItem> = useMemo(() => [
-    { title: 'Order', dataIndex: 'index' },
-    { title: 'Email', dataIndex: 'email', className: 'text-link', render: (value, record) => <button onClick={() => router.push(`account/${record.id}`)} className='text-link hover:underline' type='button'>{value}</button> },
-    { title: 'Owner name', dataIndex: 'ownerName' },
-    { title: 'Owner phone', dataIndex: 'phone' },
-    { title: 'Register Date', dataIndex: 'registerDate' },
-    {
-      title: 'Status', dataIndex: 'status', render(value, record) {
-        return (
-          <Switch value={value === 'active'} labelOn='Active' labelOff='Pending' onClick={() => onLock(record)} />
-        )
+  const headers: ColumnsType<IUITableAccountItem> = useMemo(
+    () => [
+      { title: 'Order', dataIndex: 'index' },
+      { title: 'Business Name (DBA)', dataIndex: 'businessName' }, // New column
+      { title: 'Owner Name', dataIndex: 'ownerName' },
+      {
+        title: 'Owner Email',
+        dataIndex: 'email',
+        className: 'text-link',
+        render: (value, record) => (
+          <button onClick={() => router.push(`account/${record.id}`)} className="text-link hover:underline" type="button">
+            {value}
+          </button>
+        ),
       },
-    },
-  ], []);
+      { title: 'Owner Phone', dataIndex: 'phone' },
+      { title: 'Register Date', dataIndex: 'registerDate' },
+      { title: 'Salon Quantity', dataIndex: 'salonQuantity' }, // New column
+      {
+        title: 'Status',
+        dataIndex: 'status',
+        render(value, record) {
+          return <Switch value={value === 'active'} labelOn="Active" labelOff="Pending" onClick={() => onLock(record)} />;
+        },
+      },
+    ],
+    []
+  );
 
-  const actions: ITableAction<IUITableAccountItem>[] = useMemo(() => [
-    { type: 'edit', onClick: onEdit },
-    { type: 'delete', onClick: onDelete },
-    { type: 'pinCode', onClick: onResetPassword },
-    { type: 'sms', onClick: onSmsModal },
-  ], []);
+  const actions: ITableAction<IUITableAccountItem>[] = useMemo(
+    () => [
+      { type: 'edit', onClick: onEdit },
+      { type: 'delete', onClick: onDelete },
+      { type: 'pinCode', onClick: onResetPassword },
+      { type: 'sms', onClick: onSmsModal },
+    ],
+    []
+  );
 
-  const pagination = useMemo(() => ({
-    total: data?.total, onChange: onChangePagination,
-  }), [data?.total, onChangePagination]);
+  const pagination = useMemo(
+    () => ({
+      total: data?.total,
+      onChange: onChangePagination,
+    }),
+    [data?.total, onChangePagination]
+  );
 
   return (
     <>
@@ -150,13 +174,15 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
         rowKey={(record: any) => record.shopName}
         loading={deleteAccount.pending || lockAccount.pending || resetPassword.pending || isLoading}
         actions={actions}
-        data={accounts} columns={headers} pagination={pagination}
+        data={accounts}
+        columns={headers}
+        pagination={pagination}
       />
       <PriceSmsModal ref={priceSMSRef} params={params} />
       {modalContext}
       <UpdateAccount accounts={data?.accounts} ref={updateRef} params={params} />
     </>
-  )
-}
+  );
+};
 
 export default memo(TableAccount);

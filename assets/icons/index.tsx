@@ -12,6 +12,14 @@ import eyeShow from "./eyeShow";
 import onlineICon from "./onlineICon";
 import instoreIcon from "./instoreIcon";
 import OnlineICon from "./onlineICon";
+import calendarIcon from "./calendarIcon";
+import calendarCustomerIcon from "./calendarCustomerIcon";
+import CalendarIcon from "./calendarIcon";
+import CalendarCustomerIcon from "./calendarCustomerIcon";
+import GiftCardIcon from "./giftCardIcon";
+import giftCardIcon from "./giftCardIcon";
+import adminMobileIcon from "./adminMobileIcon";
+import AdminMobileIcon from "./adminMobileIcon";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -31,6 +39,14 @@ export const dataIcons = {
   onlineICon,
   onlineIConSecondary: () => <OnlineICon fill="#007185" />,
   instoreIcon,
+  calendarIcon,
+  calendarIconSecondary: () => <CalendarIcon fill="#007185" />,
+  calendarCustomerIcon,
+  calendarCustomerIconSecondary: () => <CalendarCustomerIcon fill="#007185" />,
+  giftCardIcon,
+  giftCardIconSecondary: () => <GiftCardIcon fill="#007185" />,
+  adminMobileIcon,
+  adminMobileIconSecondary: () => <AdminMobileIcon fill="#007185" />,
 };
 
 type IResult = {

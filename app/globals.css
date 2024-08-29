@@ -180,14 +180,19 @@
   background: #d4d7e4;
 }
 
+.ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.approved {
+  color: #016764;
+  background: #DAF4F0;
+}
+
 .ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.purple {
   color: #845adf;
   background: #f2eefc;
 }
 
 .ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.blue {
-  color: #007185;
-  background: #f2f7ff;
+  color: #10154C;
+  background: #D1E4FF;
 }
 
 .ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td .tag.red {

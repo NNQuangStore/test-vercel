@@ -50,7 +50,7 @@ const baseFetch = {
       set(configs.headers, 'x-api-key', shopId);
     }
 
-    return fetch(`${API_URL}${endPoint}`,)
+    return fetch(`${API_URL}${endPoint}`, configs);
   },
   delete: (endPoint: string, shopId?: string | null | undefined) => {
     const sessionToken = cookies().get('sessionToken');

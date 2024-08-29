@@ -2,81 +2,86 @@
 import Button from "@/components/Button";
 import { PageHeader } from "@/components/Header/page-header";
 import Input from "@/components/Input";
-import { generateRandomNumberCode } from "@/utils/random";
 import { Card, DatePicker, Form } from "antd";
 import { Dayjs } from "dayjs";
-import dynamic from "next/dynamic";
 import { useParams, useRouter } from "next/navigation";
-import "react-quill/dist/quill.snow.css";
 
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
-
-import CampaignCustomerTable, {
-  mockCustomerData,
-} from "../ui/campaign-customer-table";
-import CampaignCustomerTableToolBar from "../ui/campaign-customer-table-toolbar";
-import CampaignSendCoupon from "../ui/campaign-send-coupon";
+import { ErrorText, labelStyle } from "@/components/Input/styles";
+import { useMemo } from "react";
+import { useSalonContext } from "../../../../services/useDetailContext";
+import { useGetListCouponByType } from "../../../coupons/services/getListCouponByType";
+import ModalCreateCoupon, { useModalCreateCoupon } from "../../../coupons/ui/modal-create-coupon";
+import CampaignCustomerTable, { CustomerInfo } from "../ui/campaign-customer-table";
+import CampaignCustomerTableToolBar, { TYPE_HANDLER_CUSTOMER } from "../ui/campaign-customer-table-toolbar";
 import Label from "../ui/label";
+import SendCouponInput from "../ui/SendCouponInput";
+import { IApiCreateCampaign, useCreateCampaign } from "../../services/createCampaign";
+import { setPageLoading } from "@/components/PageLoading";
+import ReactQuill from "../../ui/ReactQuill";
 
 const classDatePickerCustom =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border !border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
 
-const editorStyle: React.CSSProperties = {
-  height: "150px",
-  resize: "vertical",
-};
-
-const toolbarOptions = [
-  [
-    { header: [1, 2, 3, 4, 5, 6, false] },
-    "bold",
-    "italic",
-    "underline",
-    "strike",
-    "clean",
-  ],
-  [{ list: "ordered" }, { list: "bullet" }, { align: [] }],
-  [{ color: [] }, { background: [] }],
-  ["link", "image", "video", "blockquote", "code-block"],
-];
-
-export interface SmsCouponFormValues {
+export interface EmailFormValues {
   title: string;
   message: string;
-  sendDate: Dayjs;
-  imageOption: string;
-  imageCoupon: string;
-  couponCode: string;
-  discountValue: number;
-  discountType: "DOLLAR" | "PERCENT";
-  promotion: number;
-  titleCoupon: string;
-  subtitleCoupon: string;
-  expiresDateCoupon: Dayjs;
-  textCoupon: string;
+  sendTime: Dayjs;
+  customers: CustomerInfo[];
+  sendCoupon: boolean;
+  couponId: number;
+  typeGroup: TYPE_HANDLER_CUSTOMER;
 }
 
 export default function Page() {
-  const [form] = Form.useForm<SmsCouponFormValues>();
+  const [form] = Form.useForm<EmailFormValues>();
   const { shop_id = "" } = useParams();
+  const shopId = shop_id as string;
   const router = useRouter();
-
+  const salonContext = useSalonContext();
+  const createHooks = useCreateCampaign(shopId);
+  const createCouponRef = useModalCreateCoupon();
+  const { data: couponRes = [], mutate: mutateCoupons } = useGetListCouponByType(shopId, 'MARKETING');
+  const coupons = useMemo(() => couponRes.map(o => ({ label: o.couponName, value: o.id })), [couponRes]);
   const onBack = () => {
-    router.push(`/account/salon/${shop_id}/marketing`);
+    router.push(`/account/salon/${shop_id}/marketing?tab=email-campaign`);
   };
 
-  const onFinish = async (values: SmsCouponFormValues) => {
-    console.log(values);
+  const onFinish = async (values: EmailFormValues) => {
+    const body: IApiCreateCampaign = {
+      couponId: values.sendCoupon ? values.couponId : 0,
+      customers: values.typeGroup === TYPE_HANDLER_CUSTOMER.ALL ? [] : values.customers.map(o => ({
+        email: o.email,
+        name: o.name,
+        phone: o.phone,
+      })),
+      sendAllCustomer: values.typeGroup === TYPE_HANDLER_CUSTOMER.ALL,
+      message: values.message,
+      title: values.title,
+      type: 'EMAIL',
+      sendTime: values.sendTime.format("MM-DD-YYYY"),
+    };
+    setPageLoading(true);
+    try {
+      const res = await createHooks.call(body);
+      if (res) onBack();
+    } catch (error) { }
+    finally {
+      setPageLoading(false);
+    }
+  };
+
+  const onCreateCoupon = (changeCoupon: (value: string) => void) => {
+    createCouponRef.current?.open(res => {
+      if (!res.id) return;
+      changeCoupon(res.id);
+    })
   };
 
   return (
-    <div
-      id="create-email-campaign-page"
-      className="p-6 bg-primary-bg-0 flex flex-col"
-    >
+    <div className="p-6 bg-primary-bg-0 flex flex-col">
       <PageHeader
-        title="Citron Organic Nail Lounge Salon"
-        subtitle="Marketing"
+        title={salonContext.data?.companyName + " Salon"}
+        subtitle="Create SMS Campaign"
         className="flex pl-0 !pt-0 ml-0"
         onBack={onBack}
       />
@@ -84,70 +89,76 @@ export default function Page() {
         form={form}
         onFinish={onFinish}
         initialValues={{
-          imageOption: "default",
-          couponCode: generateRandomNumberCode(10),
-          discountValue: 10,
-          discountType: "PERCENT",
-          title: null,
-          message: "",
-          titleCoupon: "Title coupon",
-          subtitleCoupon: "SubTitle coupon",
-          textCoupon: `+ For your next visit only\n+ Valid from Monday - Thursdays\n+ Can not combine with any other offers`,
+          typeGroup: TYPE_HANDLER_CUSTOMER.ALL,
         }}
       >
-        <Card title="Create Email Campaign">
-          <div className="flex gap-4">
-            <div className="flex flex-1 flex-col">
-              <Form.Item
-                name="title"
-                rules={[{ required: true, message: "Please enter title" }]}
-              >
-                <Input required label="Title" placeholder="Please enter" />
-              </Form.Item>
-              <div className="flex flex-col">
-                <Label text="Send Time" required />
-                <Form.Item
-                  name="sendTime"
-                  rules={[
-                    {
-                      required: true,
-                      message: "Please select the send time!",
-                    },
-                  ]}
-                  noStyle
-                >
-                  <DatePicker
-                    format="MM-DD-YYYY"
-                    placeholder="MM-DD-YYYY"
-                    inputReadOnly
-                    showToday={false}
-                    className={classDatePickerCustom}
-                  />
+        <Card title="Create SMS Campaign">
+          <div className="flex flex-col gap-4">
+            <div className="flex gap-4">
+              <div className='flex flex-1 flex-col gap-2'>
+                <p className={labelStyle}>Title</p>
+                <Input required name="title" requiredMessage="Please enter title" placeholder="Please enter" />
+              </div>
+              <div className='flex flex-1 flex-col gap-2'>
+                <p className={labelStyle}>Send Time</p>
+                <div className='flex flex-col'>
+                  <Form.Item
+                    name="sendTime"
+                    rules={[
+                      {
+                        required: true,
+                        message: "Please select the send time!",
+                      },
+                    ]}
+                    noStyle
+                  >
+                    <DatePicker
+                      format="MM-DD-YYYY"
+                      placeholder="MM-DD-YYYY"
+                      inputReadOnly
+                      showToday={false}
+                      className={classDatePickerCustom}
+                    />
+                  </Form.Item>
+                  <Form.Item noStyle shouldUpdate>{({ getFieldError }) => {
+                    const _error = getFieldError('sendTime');
+                    return !!_error.length &&
+                      <div className="flex flex-col gap-1">
+                        {_error.map(o => <ErrorText key={o} msg={o} />)}
+                      </div>
+                  }}</Form.Item>
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col gap-1">
+                <Form.Item noStyle name={'sendCoupon'}>
+                  <SendCouponInput options={coupons} onCreateCoupon={onCreateCoupon} />
                 </Form.Item>
               </div>
             </div>
-            <div className="flex flex-1 flex-col">
-              <Label text="Message" />
-              <Form.Item name="message">
-                <ReactQuill
-                  bounds="#create-email-campaign-page"
-                  style={editorStyle}
-                  modules={{ toolbar: toolbarOptions }}
-                />
-              </Form.Item>
+            <div className="flex gap-4">
+              <div className="flex flex-1 flex-col">
+                <Label text="Message" />
+                <Form.Item name={'message'} noStyle>
+                  <ReactQuill />
+                </Form.Item>
+              </div>
             </div>
           </div>
-          <CampaignSendCoupon form={form} />
-          <CampaignCustomerTableToolBar />
-          <CampaignCustomerTable data={mockCustomerData} />
+          <div className="flex flex-col gap-4" style={{ marginTop: '80px' }}>
+            <Form.Item name={'customers'} noStyle><CampaignCustomerTableToolBar /></Form.Item>
+            <Form.Item name={'customers'} noStyle><CampaignCustomerTable /></Form.Item>
+
+          </div>
           <div className="flex justify-end gap-4">
-            <Button type="reset">Cancel</Button>
+            <Button type="button" onClick={onBack} >Back</Button>
+            <Button type="button" neutral onClick={() => form.resetFields()} >Reset</Button>
             <Button primary type="submit">
               Create Email Campaign
             </Button>
           </div>
         </Card>
       </Form>
+      <ModalCreateCoupon ref={createCouponRef} type="MARKETING" mutate={mutateCoupons} />
     </div>
   );
 }
