@@ -8,6 +8,7 @@ export interface IApiCreateAccountBodyData {
   email: string;
   firstName: string;
   isLinkBooking: number;
+  companyName:string;
   lastName: string;
   password: string;
   phone: string;

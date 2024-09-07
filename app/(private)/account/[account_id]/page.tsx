@@ -12,10 +12,12 @@ import { useDeleteSalon } from "../salon/services/deleteSalonAccount";
 import useConfirmModal from "@/components/Modal/ConfirmModal/useConfirmModal";
 import Icon from "@/assets/icons";
 import Table from "@/components/Table";
-import { Layout } from "antd";
+import { Alert, Layout } from "antd";
 import { PageHeader } from "@/components/Header/page-header";
 import { setPageLoading } from "@/components/PageLoading";
 import TooltipIconButton from "./ui/TooltipIconButton";
+import { formatMoney } from "@/utils/format";
+import moment from "moment";
 const { Content } = Layout;
 export default function Page() {
   const editSalonRef = useEditSalonDetailRef();
@@ -72,18 +74,26 @@ export default function Page() {
   };
   const onViewDetailSalon = (o: IAccountSalonItem) => router.push(`/account/salon/${o.apiKey}`);
 
-  const handleClickcalendar = (record: IAccountSalonItem) => {
-    console.log("record calendar", record);
+  const onCopyLink = (record: IAccountSalonItem, type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff') => () => {
+    let link = '';
+    switch (type) {
+      case 'scheduler':
+        link = `https://schedule.ontiloo.com/${record.apiKey}`;
+        break;
+      case 'booking':
+        link = `https://booking.ontiloo.com/${record.apiKey}`;
+        break;
+      case 'web-staff':
+        link = `https://staff.ontiloo.com`;
+        break;
+      default:
+        break;
+    }
+    if (!link) return;
+    navigator.clipboard.writeText(link);
+    window.open(link, '_blank');
   };
-  const handleClickcalendarCustomer = (record: IAccountSalonItem) => {
-    console.log("record calendarCustomer", record);
-  };
-  const handleClickgiftCard = (record: IAccountSalonItem) => {
-    console.log("record giftCard", record);
-  };
-  const handleClickadminMobile = (record: IAccountSalonItem) => {
-    console.log("record adminMobile", record);
-  };
+
 
   return (
     <Layout>
@@ -107,10 +117,10 @@ export default function Page() {
                     <div className="rounded-[2px] bg-primary-bg-2 p-1 flex items-center justify-center text-primary-5">24h</div>
                   </div>
                   <div className="flex gap-2 items-center">
-                    <div className="text-text-1 text-2xl font-semibold">$259,765.24</div>
+                    <div className="text-text-1 text-2xl font-semibold">{formatMoney(0)}</div>
                     <div className="px-1 py-[2px] flex gap-1 items-center rounded-[5px] bg-success-1">
                       <Icon type="increaseIcon" />
-                      <div className="text-success-5 text-base font-medium">15.12%</div>
+                      <div className="text-success-5 text-base font-medium">0%</div>
                     </div>
                   </div>
                 </div>
@@ -121,10 +131,10 @@ export default function Page() {
                     <div className="rounded-[2px] bg-primary-bg-2 p-1 flex items-center justify-center text-primary-5">24h</div>
                   </div>
                   <div className="flex gap-2 items-center">
-                    <div className="text-text-1 text-2xl font-semibold">$180,000.00</div>
+                    <div className="text-text-1 text-2xl font-semibold">{formatMoney(0)}</div>
                     <div className="px-1 py-[2px] flex gap-1 items-center rounded-[5px] bg-error-1">
                       <Icon type="decreaseIcon" />
-                      <div className="text-success-5 text-base font-medium">3.00%</div>
+                      <div className="text-success-5 text-base font-medium">0%</div>
                     </div>
                   </div>
                 </div>
@@ -173,13 +183,14 @@ export default function Page() {
                   {
                     title: "Created Date",
                     dataIndex: "createDate",
+                    render: val => <>{val ? moment(val).format('MM-DD-YYYY') : '--'}</>
                   },
                   {
                     title: "SMS Balance",
-                    dataIndex: "zip",
+                    dataIndex: "sms",
                     className: "text-bold",
                     render(value) {
-                      return <div>${value}</div>;
+                      return <div>{formatMoney(value)}</div>;
                     },
                   },
                   {
@@ -189,10 +200,10 @@ export default function Page() {
                     render(value, record) {
                       return (
                         <div className="flex items-center gap-4">
-                          <TooltipIconButton onClick={() => handleClickcalendar(record)} type="calendarIconSecondary" tooltipText="Schedule Book" />
-                          <TooltipIconButton onClick={() => handleClickcalendarCustomer(record)} type="calendarCustomerIconSecondary" tooltipText="Customer Book" />
-                          <TooltipIconButton onClick={() => handleClickgiftCard(record)} type="giftCardIconSecondary" tooltipText="Gift Card Online" />
-                          <TooltipIconButton onClick={() => handleClickadminMobile(record)} type="adminMobileIconSecondary" tooltipText="Admin Mobile Web" />
+                          <TooltipIconButton onClick={onCopyLink(record, 'scheduler')} type="calendarIconSecondary" tooltipText="Schedule Book" />
+                          <TooltipIconButton onClick={onCopyLink(record, 'booking')} type="calendarCustomerIconSecondary" tooltipText="Customer Book" />
+                          <TooltipIconButton onClick={onCopyLink(record, 'gift-card')} type="giftCardIconSecondary" tooltipText="Gift Card Online" />
+                          <TooltipIconButton onClick={onCopyLink(record, 'web-staff')} type="adminMobileIconSecondary" tooltipText="Admin Mobile Web" />
                         </div>
                       );
                     },

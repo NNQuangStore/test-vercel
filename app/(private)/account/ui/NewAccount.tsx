@@ -23,6 +23,7 @@ export interface IFormValues {
     zipCode: string;
     timeZone: string;
     password: string;
+    companyName: string;
     confirmPassword: string;
 }
 
@@ -53,11 +54,12 @@ const NewAccount = () => {
             state: values.state,
             timeZone: values.timeZone,
             zipCode: values.zipCode,
+            companyName: values.companyName,
         };
         try {
             await createHooks.call(data);
             setIsModalOpen(false);
-        } catch (error) {}
+        } catch (error) { }
     };
 
     return (
@@ -74,7 +76,7 @@ const NewAccount = () => {
                                 <p className="text-text-4 font-semibold text-lg">INFORMATION</p>
                                 <div className="grid grid-cols-2 gap-6">
                                     <div className="col-span-2 sm:col-span-1">
-                                        <Input name={"businessName"} label="Business Name (DBA)" placeholder="Please enter" required requiredMessage="Please enter" />
+                                        <Input name={"companyName"} label="Business Name (DBA)" placeholder="Please enter" required requiredMessage="Please enter" />
                                     </div>
                                     <div className="col-span-2 sm:col-span-1">
                                         <PhoneInput name={"phone"} label="Phone" placeholder="(***) ***-****" required requiredMessage="Please enter" />
