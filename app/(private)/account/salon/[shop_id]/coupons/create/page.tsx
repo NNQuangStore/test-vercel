@@ -68,6 +68,7 @@ function Page() {
       shopId,
       subTitle: values.subTitle,
       title: values.title,
+      sourceType: values.sourceType,
     };
     try {
       await createHooks.call(body);
@@ -84,7 +85,7 @@ function Page() {
       />
       <div className="mx-4">
         <Card loading={createHooks.pending} title={<div className="text-primary-7 text-2xl">Create Coupon</div>}>
-          <Form form={form} layout="vertical" onFinish={onFinish} initialValues={{ imageOption: 'default', activePrint: false, sourceType: 'ticket', couponCode: generateRandomNumberCode(10), shopId: context.data?.id, discountType: 'PERCENT', description: `+ For your next visit only\n+ Valid from Monday - Thursdays\n+ Can not combine with any other offers` }}>
+          <Form form={form} layout="vertical" onFinish={onFinish} initialValues={{ imageOption: 'default', activePrint: false, sourceType: 'TICKET', couponCode: generateRandomNumberCode(10), shopId: context.data?.id, discountType: 'PERCENT', description: `+ For your next visit only\n+ Valid from Monday - Thursdays\n+ Can not combine with any other offers` }}>
             <Form.Item name="couponCode" noStyle><input hidden /></Form.Item>
             <Form.Item name="shopId" noStyle><input hidden /></Form.Item>
             <div className="flex gap-8">
@@ -116,8 +117,8 @@ function Page() {
                       <Select
                         placeholder="Please select"
                         options={[
-                          { value: "ticket", label: "Ticket" },
-                          { value: "online", label: "Booking Online" },
+                          { value: "TICKET", label: "Ticket" },
+                          { value: "BOOKING", label: "Booking Online" },
                           { value: "review", label: "Review" },
                         ]}
                       />

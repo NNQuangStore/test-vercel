@@ -86,6 +86,9 @@ export default function Page() {
       case 'web-staff':
         link = `https://staff.ontiloo.com`;
         break;
+      case 'gift-card':
+        link = `https://gift.ontiloo.com/store/${record.apiKey}`;
+        break;
       default:
         break;
     }
