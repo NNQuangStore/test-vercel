@@ -15,6 +15,7 @@ import { useResetPasswordAccount } from '../services/resetPasswordAccount';
 import UpdateAccount, { useUpdateAccountRef } from './UpdateAccount';
 import { useRouter } from 'next/navigation';
 import { setPageLoading } from '@/components/PageLoading';
+import { useGetAccountSalonsByAccountId } from '../salon/services/getAccountSalonsTrigger';
 
 export const TableSoftFetchPaging = (params: IApiGetAllAccountParams) => {
   useGetAllAccount(params);
@@ -48,6 +49,22 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
   const resetPassword = useResetPasswordAccount();
   const lockAccount = useLockAccount(params);
   const router = useRouter();
+  const getAccountSalons = useGetAccountSalonsByAccountId();
+
+  const onViewDetail = async (record: IUITableAccountItem) => {
+    setPageLoading(true);
+    try {
+      const salons = await getAccountSalons.call(record.id?.toString());
+      const length = salons.length || 0;
+      if (length === 1) {
+        router.push(`/account/salon/${salons[0].apiKey}`);
+      } else {
+        router.push(`account/${record.id}`);
+      }
+    } catch (error) { } finally {
+      setPageLoading(false);
+    }
+  };
 
   const accounts: IUITableAccountItem[] = useMemo(() => {
     if (!data?.accounts?.length) return [];
@@ -60,7 +77,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
       phone: o.phone ? formatPhoneNumber(o.phone?.replace('+1', '')) : '--',
       registerDate: moment(o.registerDate).format('MM-DD-YYYY'),
       status: o.status === 1 ? 'active' : '--',
-      } as IUITableAccountItem)
+    } as IUITableAccountItem)
     );
   }, [data, params]);
 
@@ -131,7 +148,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
         dataIndex: 'email',
         className: 'text-link',
         render: (value, record) => (
-          <button onClick={() => router.push(`account/${record.id}`)} className="text-link hover:underline" type="button">
+          <button onClick={() => onViewDetail(record)} className="text-link hover:underline" type="button">
             {value}
           </button>
         ),

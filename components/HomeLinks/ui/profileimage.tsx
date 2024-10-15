@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { Avatar } from 'antd';
 import React from 'react';
 
 interface ProfileImageProps {
@@ -17,13 +17,7 @@ const ProfileImage: React.FC<ProfileImageProps> = ({
   return (
     <div className={`flex items-center justify-center ${className}`}>
       {imageLoaded ? (
-        <Image
-          src={src || ''}
-          alt="Profile"
-          height={32}
-          width={32}
-          className="rounded-full"
-        />
+        <Avatar src={src || 'Fail'} size={32} alt='P' >{initials}</Avatar>
       ) : (
         <div
           className="flex items-center justify-center h-8 w-8 rounded-full text-white font-bold bg-blue-500"

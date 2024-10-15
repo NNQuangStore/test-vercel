@@ -8,6 +8,7 @@ import TableStoryboard from "@/components/Table/table.storyboard";
 import SelectStoryboard from "@/components/Select/select.storyboard";
 import ModalStoryBoard from "@/components/Modal/modal.storyboard";
 import TimePeriodSelectorStoryboard from "@/components/TimePeriodSelector/timePeriodSelector.storyboard";
+import DatePickerStoryboard from "@/components/DatePicker/datePicker.storyboard";
 
 export default function Page() {
   return (
@@ -23,6 +24,7 @@ export default function Page() {
       <TableStoryboard />
       <SelectStoryboard />
       <InputStoryboard />
+      <DatePickerStoryboard />
     </div>
   );
 }

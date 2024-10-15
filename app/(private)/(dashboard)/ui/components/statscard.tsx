@@ -62,31 +62,34 @@ const StatsCard: React.FC<StatsCardProps> = ({
   };
 
   return (
-    <div className="p-4 rounded-lg flex-1 items-center justify-between relative">
+    <div className="px-4 rounded-lg flex-1 items-center justify-between relative">
       {/* Icon, Title, and Value */}
       <div className="flex items-start">
         <div className="flex items-center justify-center mr-4 rounded-sm px-2 bg-white w-12 h-12">
           {icon}
         </div>
-        <div className="flex-1">
-          <p className="text-gray-400 text-sm mb-1">{title}</p>
-          <p className="text-lg font-semibold">{value}</p>
-          {/* Percentage Change and Chart */}
-          <div className="mt-1 justify-start w-2/3 max-h-[50px]">
-            <Line data={data} options={options} plugins={[CategoryScale]}/>
+        <div className="flex flex-1">
+          <div className="flex-1 flex flex-col">
+            <div className="flex items-center gap-4 mb-1">
+              <p className="text-gray-400 text-base">{title}</p>
+              <div
+                className={`rounded-sm px-1 py-1 text-xs ${percentageChange >= 0
+                  ? "bg-green-200 text-green-700"
+                  : "bg-red-200 text-red-700"
+                  }`}
+              >
+                {isPositiveChange ? "+" : "-"}
+                {Math.abs(percentageChange)}%
+              </div>
+            </div>
+            <p className="text-xl font-semibold">{value}</p>
+          </div>
+          <div className="mt-1 justify-start max-h-[50px]">
+            <Line data={data} options={options} plugins={[CategoryScale]} />
           </div>
         </div>
       </div>
-      <div
-        className={`absolute top-3 right-2 rounded-sm px-1 py-1 text-xs ${
-          percentageChange >= 0
-            ? "bg-green-200 text-green-700"
-            : "bg-red-200 text-red-700"
-        }`}
-      >
-        {isPositiveChange ? "+" : "-"}
-        {Math.abs(percentageChange)}%
-      </div>
+
     </div>
   );
 };

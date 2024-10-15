@@ -1,4 +1,5 @@
 import Table from "@/components/Table";
+import { IDashboardSummaryResData } from "../services/getDashboardSummary";
 interface TableData {
   salonName: string;
   businessName: string;
@@ -13,22 +14,23 @@ interface TableData {
   loyaltyRedeems: string;
 }
 interface TableTopProps {
-  data: TableData[];
+  data?: IDashboardSummaryResData | undefined;
 }
 
 const TableTop: React.FC<TableTopProps> = ({ data }) => {
   return (
-    <div className="flex flex-1 flex-col bg-white rounded-sm px-8 py-2 mx-2">
+    <div className="flex flex-1 flex-col bg-white rounded-sm px-8 py-2 m-2">
       <h2 className="text-xl font-semibold my-6">Top 10 Best Salon Income</h2>
       <Table
         pagination={false}
+        scroll={{ x: 1000 }}
         //@ts-ignore
-        data={data}
+        data={data?.top10Best}
         columns={[
           {
-            title: "Salon Name",
-            dataIndex: "salonName",
-            key: "salonName",
+            title: "Email",
+            dataIndex: "email",
+            key: "email",
             className: "text-link font-medium",
             width: 200,
           },
@@ -67,6 +69,11 @@ const TableTop: React.FC<TableTopProps> = ({ data }) => {
             title: "Loyalty Redeems",
             dataIndex: "loyaltyRedeems",
             key: "loyaltyRedeems",
+          },
+          {
+            title: "Total Other",
+            dataIndex: "totalOther",
+            key: "totalOther",
           },
         ]}
       />

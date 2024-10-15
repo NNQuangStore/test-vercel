@@ -8,7 +8,13 @@ export function middleware(request: NextRequest) {
   if (pathname === '/' && !sessionToken) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
-  if (pathname === '/account' && !sessionToken) {
+  if (pathname.includes('/account') && !sessionToken) {
+    return NextResponse.redirect(new URL('/login', request.url))
+  }
+  if (pathname.includes('/agent') && !sessionToken) {
+    return NextResponse.redirect(new URL('/login', request.url))
+  }
+  if (pathname.includes('/sms') && !sessionToken) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
   return NextResponse.next();

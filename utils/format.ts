@@ -1,3 +1,4 @@
+import numeral from 'numeral';
 export const formatMoney = (
   amount: number | null | undefined,
   decimalPlaces: number = 2
@@ -34,4 +35,8 @@ export const formatPercent = (
   }
   const percentageValue = multiplyBy100 ? value * 100 : value;
   return `${percentageValue.toFixed(decimalPlaces)}%`;
+};
+
+export const formatNumber = (value: string | number | null | undefined,) => {
+  return numeral(value || 0).format('0,0');
 };

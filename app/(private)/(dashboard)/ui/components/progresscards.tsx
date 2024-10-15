@@ -22,10 +22,9 @@ const ProgressCard: React.FC<ProgressCardProps> = ({
       </div>
       <div className="flex flex-1 flex-col">
         <div className="flex flex-row">
-          <div className="text-gray-600">{title}</div>
+          <div className="text-base text-gray-600">{title}</div>
           <div className="flex items-center flex-1 justify-end">
-            <span className="text-sm font-semibold mr-2">{value}</span>
-            <span className="text-sm text-blue-500">{percent}%</span>
+            <span className="text-xl font-semibold mr-2">{value}</span>
           </div>
         </div>
         <Progress

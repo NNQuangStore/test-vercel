@@ -65,7 +65,7 @@ const PriceSmsModal = forwardRef<Ref, PriceSmsModalProps>(({ }, ref) => {
                         <div className="flex flex-col gap-4">
                             <Form.Item noStyle name={'accountId'}><input type="hidden" /></Form.Item>
                             <Input disabled name={'ownerName'} label="Agent Name" />
-                            <CurrencyInput name={'priceSms'} label="Price SMS" placeholder="0.02" />
+                            <CurrencyInput decimal3 name={'priceSms'} label="Price SMS" placeholder="0.02" />
                         </div>
                     </div>
                     <div>

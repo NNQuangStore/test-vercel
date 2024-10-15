@@ -3,27 +3,28 @@ import { DatePicker, DatePickerProps, Radio, RadioChangeEvent } from "antd";
 import React, { useState } from "react";
 import IconForTimePeriod from "./icons";
 import RadioButton from "./ui/RadioButton";
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 
 export type TimePeriodType = "date" | "week" | "month" | "year";
 
+const dateFormatMap = {
+  date: "YYYY-MM-DD",
+  month: "YYYY-MM",
+  year: "YYYY",
+};
 interface TimePeriodSelectorProps {
   onChange?: (
     dateString: string | string[],
     timePeriodType?: TimePeriodType
   ) => void;
+  onChangeDate?: (startDate: Dayjs, endDate: Dayjs) => void;
 }
 const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
   onChange,
+  onChangeDate = () => undefined,
 }) => {
-  const [timePeriodType, setTimePeriodType] = useState<TimePeriodType>("date");
-  const [selectedDate, setSelectedDate] = useState<Dayjs | null>(null);
-
-  const dateFormatMap = {
-    date: "YYYY-MM-DD",
-    month: "YYYY-MM",
-    year: "YYYY",
-  };
+  const [timePeriodType, setTimePeriodType] = useState<TimePeriodType>("month");
+  const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
 
   const customFormat: DatePickerProps["format"] = (value) => {
     if (timePeriodType === "week") {
@@ -34,9 +35,24 @@ const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
     return `${value.format(dateFormatMap[timePeriodType])}`;
   };
 
+  const getDates = (selectedDate: Dayjs, timePeriodType: TimePeriodType) => {
+    switch (timePeriodType) {
+      case 'year':
+        return ({ startDate: selectedDate.clone().startOf('year'), endDate: selectedDate.clone().endOf('year') });
+      case 'month':
+        return ({ startDate: selectedDate.clone().startOf('month'), endDate: selectedDate.clone().endOf('month') });
+      case 'week':
+        return ({ startDate: selectedDate.clone().startOf('week'), endDate: selectedDate.clone().endOf('week') });
+      case 'date':
+      default:
+        return ({ startDate: selectedDate, endDate: selectedDate });
+    }
+  };
+
   const handleChange: DatePickerProps["onChange"] = (date, dateString) => {
     setSelectedDate(date);
-
+    const dates = getDates(date, timePeriodType);
+    onChangeDate(dates.startDate, dates.endDate);
     if (onChange) {
       let formattedDate: string | [string, string] = "";
       if (date) {
@@ -57,15 +73,17 @@ const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
   const handleTimeSelector = (e: RadioChangeEvent) => {
     const newTimePeriodType = e.target.value as TimePeriodType;
     setTimePeriodType(newTimePeriodType);
-    setSelectedDate(null);
+    const dates = getDates(dayjs(), newTimePeriodType);
+    onChangeDate(dates.startDate, dates.endDate);
+    setSelectedDate(dayjs());
   };
 
   return (
-    <div className="flex items-center gap-6">
-      <div className="flex items-center border-solid border-[1px] border-border-3 px-2 h-14 rounded-[5px] min-w-[210px]">
+    <div className="flex items-center gap-4">
+      <div className="flex items-center border-solid border-[1px] border-border-3 px-2 h-14 rounded-[5px] min-w-[210px] bg-[#F0F4FC]">
         <IconForTimePeriod type="calendarIcon" />
         <DatePicker
-          style={{ paddingRight: 0 }}
+          style={{ paddingRight: 0, flex: 1 }}
           value={selectedDate}
           allowClear={{
             clearIcon: <IconForTimePeriod type="closeIcon" />,
@@ -75,11 +93,11 @@ const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
           picker={timePeriodType}
           suffixIcon={null}
           format={customFormat}
-          className="custom-datepicker"
+          className="custom-datepicker self-stretch font-lg"
         />
       </div>
       <Radio.Group onChange={handleTimeSelector} value={timePeriodType}>
-        <div className="h-14 px-4 bg-[#F0F4FC] flex items-center gap-6 rounded-[5px]">
+        <div className="h-14 px-2 bg-[#F0F4FC] flex items-center gap-2 rounded-[5px]">
           <RadioButton label="Day" value="date" />
           <RadioButton label="Week" value="week" />
           <RadioButton label="Month" value="month" />

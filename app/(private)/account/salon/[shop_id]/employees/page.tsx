@@ -9,6 +9,7 @@ import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import Select from "@/components/Select";
 import { Form } from "antd";
 import { useState } from "react";
+import { useSalonContext } from "../../services/useDetailContext";
 
 type FormType = {
   staff_name: string;
@@ -16,131 +17,9 @@ type FormType = {
   salary_type: string;
 };
 
-const dataTest = [
-  {
-    id: 1,
-    firstName: "Krishna",
-    lastName: "Barbe",
-    phone: "(671) 555-0110",
-    email: "adamk@me.com",
-    dob: "07-25-1985",
-    pin: 12345, // Masked PIN code
-    positionName: "Technician",
-    createDate: "01-07-2024",
-    salary: "60.33", // Example salary value
-  },
-  {
-    id: 2,
-    firstName: "Marx",
-    lastName: "Hershey",
-    phone: "(270) 555-0117",
-    email: "jesse@comcast.net",
-    dob: "06-15-1995",
-    pin: 12345, // Masked PIN code
-    positionName: "Admin",
-    createDate: "12-31-2023",
-    salary: "39.56", // Example salary value
-  },
-  {
-    id: 3,
-    firstName: "Marielle",
-    lastName: "Wigington",
-    phone: "(308) 555-0121",
-    email: "raines@live.com",
-    dob: "12-03-1998",
-    pin: 12345, // Masked PIN code
-    positionName: "Receptionist",
-    createDate: "11-17-2023",
-    salary: "45.00", // Example salary value
-  },
-  {
-    id: 4,
-    firstName: "Tyra",
-    lastName: "Dhillon",
-    phone: "(684) 555-0102",
-    email: "mugwump@verizon.net",
-    dob: "08-29-1992",
-    pin: 12345, // Masked PIN code
-    positionName: "Manager",
-    createDate: "05-29-2024",
-    salary: "70.00", // Example salary value
-  },
-  {
-    id: 5,
-    firstName: "Freida",
-    lastName: "Varnes",
-    phone: "(480) 555-0103",
-    email: "jfriedl@me.com",
-    dob: "11-08-1979",
-    pin: 12345, // Masked PIN code
-    positionName: "Technician",
-    createDate: "12-25-2023",
-    salary: "55.00", // Example salary value
-  },
-  {
-    id: 6,
-    firstName: "Aileen",
-    lastName: "Fullbright",
-    phone: "(302) 555-0107",
-    email: "rande@gmail.com",
-    dob: "05-06-1993",
-    pin: 12345, // Masked PIN code
-    positionName: "Technician",
-    createDate: "06-19-2024",
-    salary: "65.00", // Example salary value
-  },
-  {
-    id: 7,
-    firstName: "Tynisha",
-    lastName: "Obey",
-    phone: "(704) 555-0127",
-    email: "fglock@yahoo.ca",
-    dob: "03-12-1990",
-    pin: 12345, // Masked PIN code
-    positionName: "Technician",
-    createDate: "07-24-2024",
-    salary: "60.00", // Example salary value
-  },
-  {
-    id: 8,
-    firstName: "Janetta",
-    lastName: "Rotolo",
-    phone: "(207) 555-0119",
-    email: "grothoff@icloud.com",
-    dob: "10-19-1984",
-    pin: 12345, // Masked PIN code
-    positionName: "Technician",
-    createDate: "02-27-2024",
-    salary: "55.00", // Example salary value
-  },
-  {
-    id: 9,
-    firstName: "Charolette",
-    lastName: "Hanlin",
-    phone: "(208) 555-0112",
-    email: "aibrahim@verizon.net",
-    dob: "09-21-1982",
-    pin: 12345, // Masked PIN code
-    positionName: "Technician",
-    createDate: "05-05-2023",
-    salary: "58.00", // Example salary value
-  },
-  {
-    id: 10,
-    firstName: "Georgette",
-    lastName: "Strobel",
-    phone: "(629) 555-0129",
-    email: "evans@me.com",
-    dob: "02-10-1987",
-    pin: 12345, // Masked PIN code
-    positionName: "Technician",
-    createDate: "09-15-2023",
-    salary: "57.00", // Example salary value
-  },
-];
-
 export default function Page() {
   const [form] = Form.useForm();
+  const salonContext = useSalonContext();
   const { shop_id = "" } = useParams();
   const data = useGetListStaff(shop_id as string, { page: 1, pageSize: 10 });
   const [isShowCode, setIsShowCode] = useState(false);
@@ -225,7 +104,7 @@ export default function Page() {
           </div>
           <div className="flex flex-col gap-1">
             <div className="text-text-5 font-semibold text-[24px]">
-              Citron Organic Nail Lounge Salon
+              {(salonContext.data?.companyName || '') + " Salon"}
             </div>
             <div className="text-text-4 font-semibold text-base">Employees</div>
           </div>
@@ -263,7 +142,7 @@ export default function Page() {
             <Table
               onChange={handleChange}
               // pagination={false}
-              data={dataTest}
+              data={[]}
               rowKey={(record) => record?.id}
               columns={columns}
             />

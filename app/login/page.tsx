@@ -5,7 +5,7 @@ import Input from "@/components/Input";
 import PasswordInput from "@/components/Input/PasswordInput";
 import { Carousel, Form, Image } from "antd";
 import { useRouter } from "next/navigation";
-import { MouseEventHandler, useState } from "react";
+import { MouseEventHandler, useEffect, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { BannerLogin } from "./ui/banner";
 
@@ -13,6 +13,12 @@ export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | undefined>();
+  const [form] = Form.useForm();
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    form.setFieldValue('username', username || '');
+  }, []);
+
   const onFinish = async (values: {
     username: string;
     password: string;
@@ -37,6 +43,7 @@ export default function LoginPage() {
       if (!res.ok)
         return setErrorMsg(resData?.message || "Something went wrong.");
       router.push("/");
+      if (values.remember) localStorage.setItem('username', values.username);
     } catch (error: any) {
       if (error) {
         switch (error.type) {
@@ -66,7 +73,7 @@ export default function LoginPage() {
         <div className="text-start">
           <Image
             alt="avatar"
-            src="/images/logo.png"
+            src="/images/login-logo.svg"
             width={100}
             height={100}
             preview={false}
@@ -79,6 +86,7 @@ export default function LoginPage() {
           </p>
         </div>
         <Form
+          form={form}
           name="basic"
           initialValues={{ remember: true }}
           onFinish={onFinish}

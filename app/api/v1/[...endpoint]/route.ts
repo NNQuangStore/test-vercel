@@ -30,9 +30,9 @@ export async function POST(req: Request) {
     if (res.ok) {
       return Response.json(response.payload, { status: 200 });
     }
-    throw response;
+    throw { status: res.status, response };
   } catch (error: any) {
-    return Response.json(error, { status: error?.code || 500 });
+    return Response.json(error.response, { status: error?.status || 500 });
   }
 }
 

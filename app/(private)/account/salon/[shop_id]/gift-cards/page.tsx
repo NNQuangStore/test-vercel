@@ -9,6 +9,7 @@ import TimePeriodSelector, {
 } from "@/components/TimePeriodSelector";
 import { Form, TablePaginationConfig } from "antd";
 import { ColumnsType } from "antd/es/table";
+import { useSalonContext } from "../../services/useDetailContext";
 
 type FormType = {
   staff_name: string;
@@ -178,6 +179,7 @@ const giftCardData: IGiftCardItem[] = [
 
 export default function Page() {
   const [form] = Form.useForm();
+  const salonContext = useSalonContext();
   const columns: ColumnsType<IGiftCardItem> = [
     {
       title: "Card Number",
@@ -266,8 +268,8 @@ export default function Page() {
     // call api here or onSearch write inside hook get list
   };
 
-  const onEdit = () => {};
-  const onDelete = () => {};
+  const onEdit = () => undefined;
+  const onDelete = () => undefined;
 
   const handleTimeChange = (date: string | string[], type?: TimePeriodType) => {
     console.log("date", date);
@@ -283,7 +285,7 @@ export default function Page() {
           </div>
           <div className="flex flex-col gap-1">
             <div className="text-text-5 font-semibold text-[24px]">
-              Citron Organic Nail Lounge Salon
+              {(salonContext.data?.companyName || '') + " Salon"}
             </div>
             <div className="text-text-4 font-semibold text-base">
               Gift Cards

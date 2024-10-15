@@ -303,3 +303,8 @@
 .antd-radio-button-custom.ant-radio-button-wrapper-checked {
   color: white !important;
 }
+
+.custom-datepicker .ant-picker-input input {
+  font-size: 14px;
+  font-weight: 600;
+}
