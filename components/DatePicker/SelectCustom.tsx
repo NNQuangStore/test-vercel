@@ -5,7 +5,7 @@ import { forwardRef } from "react";
 import IconForDatePicker from "./icons";
 import { getSelectStyle } from "./styles";
 const inputRef = forwardRef<any, InputRef>((props: any, ref) => <input {...props} ref={ref} className={clsx("!text-text-5 !text-base !font-normal", props?.className || '')} />)
-
+inputRef.displayName = 'DatePickerCustom';
 interface DatePickerCustomProps extends DatePickerProps {
   isError?: boolean;
 }
