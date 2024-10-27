@@ -18,6 +18,7 @@ import SendCouponInput from "../ui/SendCouponInput";
 import { IApiCreateCampaign, useCreateCampaign } from "../../services/createCampaign";
 import { setPageLoading } from "@/components/PageLoading";
 import ReactQuill from "../../ui/ReactQuill";
+import { set } from "lodash";
 
 const classDatePickerCustom =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border !border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
@@ -34,6 +35,7 @@ export interface EmailFormValues {
 
 export default function Page() {
   const [form] = Form.useForm<EmailFormValues>();
+  const [formFilter] = Form.useForm();
   const { shop_id = "" } = useParams();
   const shopId = shop_id as string;
   const router = useRouter();
@@ -47,6 +49,12 @@ export default function Page() {
   };
 
   const onFinish = async (values: EmailFormValues) => {
+    const filter = {};
+    Object.entries(formFilter.getFieldsValue()).map(([key, value]) => {
+      if (value !== undefined && value !== 'all')
+        set(filter, key, value);
+    });
+
     const body: IApiCreateCampaign = {
       couponId: values.sendCoupon ? values.couponId : 0,
       customers: values.typeGroup === TYPE_HANDLER_CUSTOMER.ALL ? [] : values.customers.map(o => ({
@@ -58,6 +66,7 @@ export default function Page() {
       message: values.message,
       title: values.title,
       type: 'EMAIL',
+      filter,
       sendTime: values.sendTime.format("MM-DD-YYYY"),
     };
     setPageLoading(true);
@@ -145,7 +154,7 @@ export default function Page() {
             </div>
           </div>
           <div className="flex flex-col gap-4" style={{ marginTop: '80px' }}>
-            <Form.Item name={'customers'} noStyle><CampaignCustomerTableToolBar /></Form.Item>
+            <Form.Item name={'customers'} noStyle><CampaignCustomerTableToolBar shopId={shopId} formFilter={formFilter} /></Form.Item>
             <Form.Item name={'customers'} noStyle><CampaignCustomerTable /></Form.Item>
 
           </div>

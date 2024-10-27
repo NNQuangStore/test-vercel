@@ -7,7 +7,6 @@ import AreaInputSuggest from "@/components/Input/AreaSuggestionInput";
 import { ErrorText } from "@/components/Input/styles";
 import { setPageLoading } from "@/components/PageLoading";
 import { labelStyle } from "@/components/Select/styles";
-import uuid from "@/utils/uuid";
 import { Card, DatePicker, Form } from "antd";
 import { Dayjs } from "dayjs";
 import { useParams, useRouter } from "next/navigation";
@@ -20,6 +19,7 @@ import CampaignCustomerTable, { CustomerInfo } from "../ui/campaign-customer-tab
 import CampaignCustomerTableToolBar, { TYPE_HANDLER_CUSTOMER } from "../ui/campaign-customer-table-toolbar";
 import Label from "../ui/label";
 import SendCouponInput from "../ui/SendCouponInput";
+import { set } from "lodash";
 
 const classDatePickerCustom =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
@@ -36,6 +36,7 @@ export interface SmsCouponFormValues {
 
 export default function Page() {
   const [form] = Form.useForm<SmsCouponFormValues>();
+  const [formFilter] = Form.useForm();
   const { shop_id = "" } = useParams();
   const salonContext = useSalonContext();
   const createCouponRef = useModalCreateCoupon();
@@ -50,6 +51,12 @@ export default function Page() {
   };
 
   const onFinish = async (values: SmsCouponFormValues) => {
+    const filter = {};
+    Object.entries(formFilter.getFieldsValue()).map(([key, value]) => {
+      if (value !== undefined && value !== 'all')
+        set(filter, key, value);
+    });
+
     const body: IApiCreateCampaign = {
       couponId: values.sendCoupon ? values.couponId : 0,
       customers: values.typeGroup === TYPE_HANDLER_CUSTOMER.ALL ? [] : values.customers.map(o => ({
@@ -61,6 +68,7 @@ export default function Page() {
       message: values.message,
       title: values.title,
       type: 'SMS',
+      filter,
       sendTime: values.sendTime.format("MM-DD-YYYY"),
     };
     setPageLoading(true);
@@ -91,9 +99,7 @@ export default function Page() {
       <Form
         form={form}
         onFinish={onFinish}
-        initialValues={{
-          typeGroup: TYPE_HANDLER_CUSTOMER.ALL,
-        }}
+        initialValues={{ typeGroup: TYPE_HANDLER_CUSTOMER.ALL }}
       >
         <Card title="Create SMS Campaign">
           <div className="flex flex-col gap-4">
@@ -157,7 +163,7 @@ export default function Page() {
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <Form.Item name={'customers'} noStyle><CampaignCustomerTableToolBar /></Form.Item>
+            <Form.Item name={'customers'} noStyle><CampaignCustomerTableToolBar shopId={shopId} formFilter={formFilter} /></Form.Item>
             <Form.Item name={'customers'} noStyle><CampaignCustomerTable /></Form.Item>
 
           </div>

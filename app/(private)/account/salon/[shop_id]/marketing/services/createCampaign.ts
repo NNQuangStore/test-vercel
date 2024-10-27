@@ -1,5 +1,6 @@
 import { IArgumentType, request } from "@/request";
 import useSWRMutation from "swr/mutation";
+import { ICustomersByGroupParams } from "../../customers/services/getCustomersByGroup";
 
 export interface IApiCreateCampaign {
   couponId: number | null;
@@ -9,6 +10,7 @@ export interface IApiCreateCampaign {
   sendTime: string;
   title: string;
   type: 'EMAIL' | 'SMS';
+  filter?: ICustomersByGroupParams;
 }
 
 export interface IApiCreateCampaignCustomerItem {

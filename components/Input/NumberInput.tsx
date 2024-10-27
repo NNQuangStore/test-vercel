@@ -34,11 +34,12 @@ type Props = {
   onChange?: (value?: number) => void;
   prefix?: string;
   suffix?: string;
+  className?: string;
 };
 
 const NumberInput = ({
   prefixIcon, name, rules = [], required, requiredMessage, error, label, placeholder = 'Please enter', disabled,
-  value, onChange = () => undefined, prefix, suffix
+  value, onChange = () => undefined, prefix, suffix, className,
 }: Props) => {
 
   const _rule = useMemo(() => {
@@ -52,7 +53,7 @@ const NumberInput = ({
         {({ getFieldError }) => {
           const _error = getFieldError(name);
           return (
-            <div className='flex flex-col'>
+            <div className={`flex flex-col ${className || ''}`}>
               {label && <p className={labelStyle}>{label}{required ? <span className='text-error-1 text-sm font-semibold'>*</span> : null}</p>}
               <div className="flex items-center w-full relative">
                 {prefixIcon && <div className='absolute left-[10px] w-[20px] h-[20px]'><IconForInput type={prefixIcon} /></div>}

@@ -36,52 +36,53 @@ const Select = ({
 
   if (name) {
     return (
-      <Item name={name} rules={_rule} noStyle>
-        <Item shouldUpdate noStyle>
-          {({ getFieldValue, setFieldsValue, getFieldError }) => {
-            const _error = getFieldError(name);
-            const value = getFieldValue(name);
 
-            const handleChange = (newValue?: string) => {
-              setFieldsValue({ [name]: newValue || "" });
-            };
-            return (
-              <div className={`flex flex-col ${fullWidth ? "w-full": ''}`}>
-                {label && (
-                  <p className={labelStyle}>
-                    {label}
-                    {required && (
-                      <span className="text-error-1 text-sm font-semibold">
-                        *
-                      </span>
-                    )}
-                  </p>
-                )}
-                <div className="flex items-center w-full relative">
+      <Item shouldUpdate noStyle>
+        {({ getFieldValue, setFieldsValue, getFieldError }) => {
+          const _error = getFieldError(name);
+          const value = getFieldValue(name);
+
+          const handleChange = (newValue?: string) => {
+            setFieldsValue({ [name]: newValue || "" });
+          };
+          return (
+            <div className={`flex flex-col ${fullWidth ? "w-full" : ''}`}>
+              {label && (
+                <p className={labelStyle}>
+                  {label}
+                  {required && (
+                    <span className="text-error-1 text-sm font-semibold">
+                      *
+                    </span>
+                  )}
+                </p>
+              )}
+              <div className="flex items-center w-full relative">
+                <Item name={name} rules={_rule} noStyle>
                   <SelectCustom
                     value={value}
                     onChange={handleChange}
                     {...props}
                     isError={!!_error.length}
                   />
-                </div>
-                {!!_error?.length && (
-                  <div className="flex flex-col gap-1">
-                    {_error.map((o) => (
-                      <ErrorText key={o} msg={o} />
-                    ))}
-                  </div>
-                )}
+                </Item>
               </div>
-            );
-          }}
-        </Item>
+              {!!_error?.length && (
+                <div className="flex flex-col gap-1">
+                  {_error.map((o) => (
+                    <ErrorText key={o} msg={o} />
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        }}
       </Item>
     );
   }
 
   return (
-    <div className={`flex flex-col ${fullWidth ? "w-full": ''}`}>
+    <div className={`flex flex-col ${fullWidth ? "w-full" : ''}`}>
       {label && (
         <p className={labelStyle}>
           {label}
