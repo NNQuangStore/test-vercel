@@ -7,13 +7,12 @@ import { CustomerInfo } from "./campaign-customer-table";
 import uuid from "@/utils/uuid";
 import * as XLSX from 'xlsx';
 import Select from "@/components/Select";
-import { CUSTOMER_GROUP_TYPE, ICustomersByGroupParams, useGetCustomersByGroup } from "../../../customers/services/getCustomersByGroup";
-import CurrencyInput from "@/components/Input/CurrencyInput";
+import { CUSTOMER_GROUP_TYPE, ICustomerByGroupResItem, ICustomersByGroupParams, useGetCustomersByGroup } from "../../../customers/services/getCustomersByGroup";
 import NumberInput from "@/components/Input/NumberInput";
-import { useState } from "react";
 import CampaignCustomerFilter from "./campaign-customer-filter";
 import moment from "moment";
 import { set } from "lodash";
+import { formatPhoneNumber } from "@/utils/format";
 
 export enum TYPE_HANDLER_CUSTOMER {
   ALL = 'ALL',
@@ -36,9 +35,9 @@ type Props = {
   edit?: boolean;
   formFilter?: FormInstance<any>;
   shopId?: string;
+  form?: FormInstance<any>;
 };
-const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit, formFilter }: Props) => {
-  const [data, setData] = useState([]);
+const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit, formFilter, form }: Props) => {
   const fetchList = useGetCustomersByGroup(shopId);
   const onDownloadTemplate = () => {
     window?.open(EXCEL_TEMPLATE_URL, '_blank')?.focus();
@@ -80,9 +79,24 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
       set(_body, 'toDate', moment().subtract(min, 'week').format('YYYY-MM-DD'));
     }
 
+    if (!_body.size) {
+      delete _body.size;
+      delete _body.page;
+    }
+    if (_body.type === 'all') {
+      delete _body.type;
+    }
+
     try {
       const data = await fetchList.call(_body);
-      formFilter?.setFieldValue('totalResultCustomer', data?.total || 0);
+      const customers = (data?.customers as ICustomerByGroupResItem[]) || [];
+      onChange(customers.map(o => ({
+        key: o.customerId?.toString(),
+        name: o.customerName,
+        phone: formatPhoneNumber(o.customerPhone),
+        email: '',
+        point: o.point || 0,
+      })));
     } catch (error) { }
   }
 
@@ -115,7 +129,8 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
           const typeGroup = getFieldValue('typeGroup');
           if (typeGroup === TYPE_HANDLER_CUSTOMER.ALL) return <>
             <Spin spinning={fetchList.pending}>
-              <Form layout="vertical" form={formFilter} initialValues={{ type: 'all' }} onFinish={onSearch}>
+              <Form layout="vertical" form={formFilter} initialValues={{ type: 'all', page: 1 }} onFinish={onSearch}>
+                <Form.Item noStyle name={'page'}><input hidden /></Form.Item>
                 <Select
                   className="mt-2"
                   name={['type']}
@@ -131,8 +146,8 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
                   <div className="p-4 flex flex-col flex-1 gap-2">
                     <p className="m-0 text-text-6 font-semibold text-base">Number of customers to send campaign</p>
                     <div className="flex gap-4 relative">
-                      <NumberInput disabled className="flex-1 pl-[80px]" name={['totalResultCustomer']} label="Number of customers" placeholder="0" />
-                      <Button className="self-end absolute left-0" onClick={() => formFilter?.submit()}>Search</Button>
+                      <NumberInput className="flex-1" name={['size']} label="Number of customers" placeholder="0" />
+                      <Button className="self-end" onClick={() => formFilter?.submit()}>Search</Button>
                     </div>
                   </div>
                 </div>

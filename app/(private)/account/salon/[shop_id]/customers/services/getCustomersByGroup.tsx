@@ -2,7 +2,19 @@ import { IArgumentType, paramsPasser, request } from "@/request";
 import useSWRMutation from "swr/mutation";
 
 const key = '/api/v1/customer/filterByGroup';
-
+export interface ICustomerByGroupResItem {
+  customerId: number;
+  customerName: string;
+  customerPhone: string;
+  amountSpend: number;
+  point: number;
+  numVisit: number;
+  lastTimeVisit: string;
+  createdDate: string;
+  dob: string;
+  numNoReturn: number;
+  numReturnDays: number;
+}
 export interface ICustomersByGroupParams {
   fromAmount?: number;
   fromDate?: string;

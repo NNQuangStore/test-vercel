@@ -22,6 +22,8 @@ import SendCouponInput from "../ui/SendCouponInput";
 import { set } from "lodash";
 import { ICustomersByGroupParams } from "../../../customers/services/getCustomersByGroup";
 import moment from "moment";
+import dayjs from 'dayjs';
+import CheckBox from "@/components/CheckBox";
 
 const classDatePickerCustom =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
@@ -34,7 +36,9 @@ export interface SmsCouponFormValues {
   sendCoupon: boolean;
   couponId: number;
   typeGroup: TYPE_HANDLER_CUSTOMER;
+  sendNow: boolean;
 }
+const yesterday = dayjs().subtract(1, "day");
 
 export default function Page() {
   const [form] = Form.useForm<SmsCouponFormValues>();
@@ -68,6 +72,10 @@ export default function Page() {
     if (min) {
       set(filterCus, 'toDate', moment().subtract(min, 'week').format('YYYY-MM-DD'));
     }
+    if (!filterCus.size) {
+      delete filterCus.size;
+      delete filterCus.page;
+    }
 
     const body: IApiCreateCampaign = {
       couponId: values.sendCoupon ? values.couponId : 0,
@@ -82,6 +90,7 @@ export default function Page() {
       type: 'SMS',
       filter: filterCus,
       sendTime: values.sendTime.format("MM-DD-YYYY"),
+      sendNow: values.sendNow,
     };
     setPageLoading(true);
     try {
@@ -111,7 +120,7 @@ export default function Page() {
       <Form
         form={form}
         onFinish={onFinish}
-        initialValues={{ typeGroup: TYPE_HANDLER_CUSTOMER.ALL }}
+        initialValues={{ typeGroup: TYPE_HANDLER_CUSTOMER.ALL, sendNow: true, sendTime: dayjs().add(5, 'minute') }}
       >
         <Card title="Create SMS Campaign">
           <div className="flex flex-col gap-4">
@@ -121,26 +130,43 @@ export default function Page() {
                 <Input required name="title" requiredMessage="Please enter title" placeholder="Please enter" />
               </div>
               <div className='flex flex-1 flex-col gap-2'>
-                <p className={labelStyle}>Send Time</p>
                 <div className='flex flex-col'>
-                  <Form.Item
-                    name="sendTime"
-                    rules={[
-                      {
-                        required: true,
-                        message: "Please select the send time!",
-                      },
-                    ]}
-                    noStyle
-                  >
-                    <DatePicker
-                      format="MM-DD-YYYY"
-                      placeholder="MM-DD-YYYY"
-                      inputReadOnly
-                      showToday={false}
-                      className={classDatePickerCustom}
-                    />
-                  </Form.Item>
+                  <div className="flex flex-col gap-1">
+                    <div className="flex justify-between">
+                      <p className={labelStyle}>Send Time</p>
+                      <Form.Item noStyle name={'sendNow'} valuePropName='checked'>
+                        <CheckBox label='Send now' />
+                      </Form.Item>
+                    </div>
+                    <Form.Item noStyle shouldUpdate>
+                      {({ getFieldValue }) => {
+                        const sendNow = getFieldValue('sendNow');
+                        return (
+                          <Form.Item
+                            name="sendTime"
+                            rules={[
+                              {
+                                required: true,
+                                message: "Please select the send time!",
+                              },
+                            ]}
+                            noStyle
+                          >
+                            <DatePicker
+                              format="MM-DD-YYYY hh:mm A"
+                              placeholder="MM-DD-YYYY"
+                              inputReadOnly
+                              disabled={sendNow}
+                              showTime
+                              disabledDate={(current) => current.isBefore(yesterday)}
+                              showToday={false}
+                              className={classDatePickerCustom}
+                            />
+                          </Form.Item>
+                        )
+                      }}
+                    </Form.Item>
+                  </div>
                   <Form.Item noStyle shouldUpdate>{({ getFieldError }) => {
                     const _error = getFieldError('sendTime');
                     return !!_error.length &&
@@ -164,11 +190,10 @@ export default function Page() {
                   name="message"
                   requiredMessage="Please enter message!"
                   suggestions={[
-                    { label: "Name", value: "$name" },
-                    { label: "Business name", value: "$businessName" },
-                    { label: "Service name", value: "$serviceName" },
-                    { label: "Link coupon", value: "$linkCoupon" },
-                    { label: "Birthday", value: "$birthday" },
+                    { label: "Customer name", value: "${customerName}" },
+                    { label: "Business name", value: "${businessName}" },
+                    { label: "Link coupon", value: "${linkCoupon}" },
+                    { label: "Link booking", value: "${linkBooking}" },
                   ]}
                 />
               </div>

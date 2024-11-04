@@ -11,6 +11,7 @@ export interface IApiCreateCampaign {
   title: string;
   type: 'EMAIL' | 'SMS';
   filter?: ICustomersByGroupParams;
+  sendNow: boolean;
 }
 
 export interface IApiCreateCampaignCustomerItem {
