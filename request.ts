@@ -7,6 +7,7 @@ export const paramsPasser = (params: Record<string, any>) => queryString.stringi
     arrayFormat: 'bracket', skipNull: true
   }
 );
+
 export type IArgumentType<T> = { arg: T };
 
 export const request = async (method: 'GET' | 'POST' | 'DELETE' | 'PUT', endPoint: string, body?: any, shop_id?: string) => await fetch(endPoint, {

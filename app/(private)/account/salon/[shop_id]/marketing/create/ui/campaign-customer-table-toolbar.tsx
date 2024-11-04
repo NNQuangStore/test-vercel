@@ -11,6 +11,9 @@ import { CUSTOMER_GROUP_TYPE, ICustomersByGroupParams, useGetCustomersByGroup } 
 import CurrencyInput from "@/components/Input/CurrencyInput";
 import NumberInput from "@/components/Input/NumberInput";
 import { useState } from "react";
+import CampaignCustomerFilter from "./campaign-customer-filter";
+import moment from "moment";
+import { set } from "lodash";
 
 export enum TYPE_HANDLER_CUSTOMER {
   ALL = 'ALL',
@@ -67,8 +70,18 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
   };
 
   const onSearch = async (values: ICustomersByGroupParams) => {
+    const _body = { ...values };
+    const max = _body.toDate;
+    const min = _body.fromDate;
+    if (max) {
+      set(_body, 'fromDate', moment().subtract(max, 'week').format('YYYY-MM-DD'));
+    }
+    if (min) {
+      set(_body, 'toDate', moment().subtract(min, 'week').format('YYYY-MM-DD'));
+    }
+
     try {
-      const data = await fetchList.call(values);
+      const data = await fetchList.call(_body);
       formFilter?.setFieldValue('totalResultCustomer', data?.total || 0);
     } catch (error) { }
   }
@@ -112,20 +125,9 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
                   style={{ background: '#fff' }}
                 />
                 <div className="mt-2 bg-neutral-1 flex">
-                  <div className="p-4 flex flex-col flex-1 gap-2 border-r-[1px] border-border-3">
-                    <p className="m-0 text-text-6 font-semibold text-base">Amount</p>
-                    <div className="flex gap-4">
-                      <CurrencyInput className="flex-1" name={['fromAmount']} label="From ($)" />
-                      <CurrencyInput className="flex-1" name={['toAmount']} label="To ($)" />
-                    </div>
-                  </div>
-                  <div className="p-4 flex flex-col flex-1 gap-2 border-r-[1px] border-border-3">
-                    <p className="m-0 text-text-6 font-semibold text-base">Point Amount</p>
-                    <div className="flex gap-4">
-                      <NumberInput className="flex-1" name={['fromPoint']} label="From (point)" />
-                      <NumberInput className="flex-1" name={['toPoint']} label="To (point)" />
-                    </div>
-                  </div>
+                  <Form.Item noStyle name={'type'}>
+                    <CampaignCustomerFilter />
+                  </Form.Item>
                   <div className="p-4 flex flex-col flex-1 gap-2">
                     <p className="m-0 text-text-6 font-semibold text-base">Number of customers to send campaign</p>
                     <div className="flex gap-4 relative">

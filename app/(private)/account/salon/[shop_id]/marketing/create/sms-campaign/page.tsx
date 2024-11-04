@@ -20,6 +20,8 @@ import CampaignCustomerTableToolBar, { TYPE_HANDLER_CUSTOMER } from "../ui/campa
 import Label from "../ui/label";
 import SendCouponInput from "../ui/SendCouponInput";
 import { set } from "lodash";
+import { ICustomersByGroupParams } from "../../../customers/services/getCustomersByGroup";
+import moment from "moment";
 
 const classDatePickerCustom =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
@@ -57,6 +59,16 @@ export default function Page() {
         set(filter, key, value);
     });
 
+    const filterCus: ICustomersByGroupParams = { ...filter };
+    const max = filterCus.toDate;
+    const min = filterCus.fromDate;
+    if (max) {
+      set(filterCus, 'fromDate', moment().subtract(max, 'week').format('YYYY-MM-DD'));
+    }
+    if (min) {
+      set(filterCus, 'toDate', moment().subtract(min, 'week').format('YYYY-MM-DD'));
+    }
+
     const body: IApiCreateCampaign = {
       couponId: values.sendCoupon ? values.couponId : 0,
       customers: values.typeGroup === TYPE_HANDLER_CUSTOMER.ALL ? [] : values.customers.map(o => ({
@@ -68,7 +80,7 @@ export default function Page() {
       message: values.message,
       title: values.title,
       type: 'SMS',
-      filter,
+      filter: filterCus,
       sendTime: values.sendTime.format("MM-DD-YYYY"),
     };
     setPageLoading(true);
