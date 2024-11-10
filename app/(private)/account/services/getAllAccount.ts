@@ -5,6 +5,7 @@ export interface IAccountListItemData {
   id: number;
   firstName: string;
   lastName: string;
+  businessName: string;
   phone: string;
   email: string;
   address: string;

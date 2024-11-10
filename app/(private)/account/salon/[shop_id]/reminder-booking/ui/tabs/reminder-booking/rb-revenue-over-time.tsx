@@ -1,4 +1,3 @@
-import { Period } from "@/app/(private)/(dashboard)/ui/revenue";
 import { colorsSet } from "@/tailwind.config";
 import { formatMoney, formatPercent } from "@/utils/format";
 import {
@@ -14,7 +13,8 @@ import {
 import React from "react";
 import { Bar } from "react-chartjs-2";
 import "tailwindcss/tailwind.css";
-import PeriodSelector from "../common/period-selector";
+import { PieChartData } from "../common/dashboard";
+import PieChartDashboard from "../common/pie-chart-dashboard";
 import RBRevenueOverTimeDashboard from "./rb-revenue-over-time-dashboard";
 
 const options = {
@@ -96,72 +96,78 @@ interface ChartData {
 }
 interface RBRevenueOverTimeProps {
   data: ChartData;
+  pieData: PieChartData;
 }
-const RBRevenueOverTime: React.FC<RBRevenueOverTimeProps> = ({ data }) => {
-  const handlePeriodChange = (period: Period) => {
-    // Xử lý logic khi chọn khoảng thời gian (ví dụ: gọi API để lấy dữ liệu mới)
-    console.log("Selected period:", period);
-  };
+const RBRevenueOverTime: React.FC<RBRevenueOverTimeProps> = ({ data, pieData }) => {
   return (
-    <div className="mt-6 p-8 bg-chart-outbox-bg">
-      <div className="flex justify-between">
-        <h2 className="text-xl font-semibold">Revenue Over Time</h2>
-        <PeriodSelector callback={handlePeriodChange} />
-      </div>
-      <div className="flex items-center mb-4">
-        <div className="flex justify-between items-center">
-          {data.datasets.toReversed().map((item, index) => {
-            const isPositiveChange = (item.percentageChange || 0) >= 0;
-            return (
-              <RBRevenueOverTimeDashboard
-                key={item.label + index}
-                label={item.label}
-                value={item.value}
-                borderColor={item.borderColor}
-                percentageChange={item.percentageChange}
-                isPositiveChange={isPositiveChange}
-              />
-            );
-          })}
+    <div className="flex justify-end items-start self-stretch">
+      <div className="flex-1 p-4">
+        <div className="flex justify-between">
+          <h2 className="text-xl font-semibold">Revenue Over Time</h2>
         </div>
-      </div>
-      <Bar
-        data={data}
-        // @ts-ignore
-        options={options}
-        plugins={[
-          {
-            //Vẽ line dash
-            id: "annotationline",
-            beforeDraw: (chart) => {
-              //@ts-ignore
-              if (chart.tooltip?._active?.length) {
+        <div className="flex items-center mb-4">
+          <div className="flex justify-between items-center">
+            {data.datasets.toReversed().map((item, index) => {
+              const isPositiveChange = (item.percentageChange || 0) >= 0;
+              return (
+                <RBRevenueOverTimeDashboard
+                  key={item.label + index}
+                  label={item.label}
+                  value={item.value}
+                  borderColor={item.borderColor}
+                  percentageChange={item.percentageChange}
+                  isPositiveChange={isPositiveChange}
+                />
+              );
+            })}
+          </div>
+        </div>
+        <Bar
+          data={data}
+          // @ts-ignore
+          options={options}
+          height={130}
+          plugins={[
+            {
+              //Vẽ line dash
+              id: "annotationline",
+              beforeDraw: (chart) => {
                 //@ts-ignore
-                let x = chart.tooltip._active[0].element.x;
-                const yAxis = chart.scales.y;
-                const ctx = chart.ctx;
-                ctx.save();
-                ctx.beginPath();
-                ctx.moveTo(x, yAxis.top);
-                ctx.lineTo(x, yAxis.bottom);
-                ctx.lineWidth = 1;
-                ctx.strokeStyle = colorsSet["chart-dashline-stroke"];
-                ctx.setLineDash([6, 6]);
-                ctx.stroke();
-                ctx.restore();
-              }
+                if (chart.tooltip?._active?.length) {
+                  //@ts-ignore
+                  let x = chart.tooltip._active[0].element.x;
+                  const yAxis = chart.scales.y;
+                  const ctx = chart.ctx;
+                  ctx.save();
+                  ctx.beginPath();
+                  ctx.moveTo(x, yAxis.top);
+                  ctx.lineTo(x, yAxis.bottom);
+                  ctx.lineWidth = 1;
+                  ctx.strokeStyle = colorsSet["chart-dashline-stroke"];
+                  ctx.setLineDash([6, 6]);
+                  ctx.stroke();
+                  ctx.restore();
+                }
+              },
             },
-          },
-          CategoryScale,
-          LinearScale,
-          BarElement,
-          Title,
-          Tooltip,
-          Legend,
-          PointElement,
-          LineElement,
-        ]}
-      />
+            CategoryScale,
+            LinearScale,
+            BarElement,
+            Title,
+            Tooltip,
+            Legend,
+            PointElement,
+            LineElement,
+          ]}
+        />
+      </div>
+      <div className="flex w-[512px] p-[24px_16px] flex-col justify-between items-center self-stretch">
+        <PieChartDashboard
+          data={pieData.data}
+          labels={pieData.labels}
+          colors={pieData.colors}
+        />
+      </div>
     </div>
   );
 };

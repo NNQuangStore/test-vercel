@@ -199,7 +199,11 @@ const config = {
         'btn-danger': '0px 0px 0px 3px rgba(218, 7, 45, 0.20)',
         'btn-purple': '0px 0px 0px 3px #F2EEFC',
         'custom': '0px 4px 8px -4px rgba(0, 0, 0, 0.10)',
-      }
+        'statistic-item':'0px 4px 4px rgba(0, 0, 0, 0.25)',
+      },
+      fontFamily: {
+        poppins: ['Poppins', 'sans-serif'],
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

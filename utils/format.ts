@@ -40,3 +40,8 @@ export const formatPercent = (
 export const formatNumber = (value: string | number | null | undefined,) => {
   return numeral(value || 0).format('0,0');
 };
+
+export const parseDiscountLabel = (value: number, type: string, suffix = '') => {
+  if (type === 'PERCENT') return `${value || 0}%${suffix}`;
+  return `${formatMoney(value || 0)}${suffix}`;
+}

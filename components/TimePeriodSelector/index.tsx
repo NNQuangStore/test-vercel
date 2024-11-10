@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import IconForTimePeriod from "./icons";
 import RadioButton from "./ui/RadioButton";
 import dayjs, { Dayjs } from "dayjs";
+import clsx from "clsx";
 
 export type TimePeriodType = "date" | "week" | "month" | "year";
 
@@ -18,10 +19,12 @@ interface TimePeriodSelectorProps {
     timePeriodType?: TimePeriodType
   ) => void;
   onChangeDate?: (startDate: Dayjs, endDate: Dayjs) => void;
+  white?: boolean;
 }
 const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
   onChange,
   onChangeDate = () => undefined,
+  white,
 }) => {
   const [timePeriodType, setTimePeriodType] = useState<TimePeriodType>("month");
   const [selectedDate, setSelectedDate] = useState<Dayjs | null>(dayjs());
@@ -31,6 +34,9 @@ const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
       const startOfWeek = value.startOf("week").format("MM-DD");
       const endOfWeek = value.endOf("week").format("MM-DD-YYYY");
       return `${startOfWeek} to ${endOfWeek}`;
+    }
+    if (timePeriodType === "month") {
+      return value.format(`MMMM YYYY`);
     }
     return `${value.format(dateFormatMap[timePeriodType])}`;
   };
@@ -80,7 +86,9 @@ const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
 
   return (
     <div className="flex items-center gap-4">
-      <div className="flex items-center border-solid border-[1px] border-border-3 px-2 h-14 rounded-[5px] min-w-[210px] bg-[#F0F4FC]">
+      <div className={clsx("flex items-center border-solid border-[1px] border-border-3 px-2 h-14 rounded-[5px] min-w-[250px] bg-[#F0F4FC]",
+        white && 'bg-white'
+      )}>
         <IconForTimePeriod type="calendarIcon" />
         <DatePicker
           style={{ paddingRight: 0, flex: 1 }}
@@ -97,11 +105,13 @@ const TimePeriodSelector: React.FC<TimePeriodSelectorProps> = ({
         />
       </div>
       <Radio.Group onChange={handleTimeSelector} value={timePeriodType}>
-        <div className="h-14 px-2 bg-[#F0F4FC] flex items-center gap-2 rounded-[5px]">
-          <RadioButton label="Day" value="date" />
-          <RadioButton label="Week" value="week" />
-          <RadioButton label="Month" value="month" />
-          <RadioButton label="Year" value="year" />
+        <div className={clsx("h-14 px-2 bg-[#F0F4FC] flex items-center gap-2 rounded-[5px]",
+          white && 'bg-neutral-5',
+        )}>
+          <RadioButton white={white} label="Day" value="date" />
+          <RadioButton white={white} label="Week" value="week" />
+          <RadioButton white={white} label="Month" value="month" />
+          <RadioButton white={white} label="Year" value="year" />
         </div>
       </Radio.Group>
     </div>

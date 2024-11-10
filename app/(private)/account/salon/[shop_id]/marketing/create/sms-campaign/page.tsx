@@ -194,6 +194,7 @@ export default function Page() {
                     { label: "Business name", value: "${businessName}" },
                     { label: "Link coupon", value: "${linkCoupon}" },
                     { label: "Link booking", value: "${linkBooking}" },
+                    { label: "Link reminder", value: "${linkReminder}" },
                   ]}
                 />
               </div>

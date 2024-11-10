@@ -73,6 +73,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
       index: start + index + 1,
       id: o.id,
       email: o.email,
+      businessName: o.businessName,
       ownerName: o.firstName + ' ' + o.lastName,
       phone: o.phone ? formatPhoneNumber(o.phone?.replace('+1', '')) : '--',
       registerDate: moment(o.registerDate).format('MM-DD-YYYY'),

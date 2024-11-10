@@ -2,17 +2,22 @@ import IcClick from "@/assets/icons/icClick";
 import IcGrossSale from "@/assets/icons/icGrossSale";
 import IcShare from "@/assets/icons/icShare";
 import IcTransaction from "@/assets/icons/icTransaction";
+import TimePeriodSelector from "@/components/TimePeriodSelector";
 import { uniqueId } from "lodash";
 import React from "react";
-import Dashboard, { DashboardItem, PieChartData } from "./common/dashboard";
+import { DashboardItem, PieChartData } from "./common/dashboard";
 import PAReportCustomerTableList from "./products-attached/pa-report-customer-table-list";
+import RBStatistics from "./products-attached/rb-statistics";
 
-interface TabProductsAttached {}
+interface TabProductsAttached { }
 export const TabProductsAttached: React.FC<TabProductsAttached> = () => {
   return (
     <div className="bg-white">
-      <Dashboard items={mockItems} pieChartData={mockPieChartData} />
-      <PAReportCustomerTableList reports={mockReports} total={100}/>
+      <div className="flex justify-end py-4">
+        <TimePeriodSelector white />
+      </div>
+      <RBStatistics />
+      <PAReportCustomerTableList reports={mockReports} total={100} />
     </div>
   );
 };

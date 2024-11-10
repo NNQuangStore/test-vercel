@@ -1,10 +1,7 @@
+import { ArcElement, Legend, Tooltip } from "chart.js/auto";
+import ChartDataLabels from "chartjs-plugin-datalabels";
 import React from "react";
 import { Pie } from "react-chartjs-2";
-import { Chart, ArcElement, Tooltip, Legend } from "chart.js/auto";
-import ChartDataLabels from "chartjs-plugin-datalabels";
-
-import Select from "@/components/Select";
-
 interface PieChartDashboardProps {
   data: number[];
   labels: string[];
@@ -47,45 +44,28 @@ const PieChartDashboard: React.FC<PieChartDashboardProps> = ({
     },
   };
   return (
-    <div className="bg-[#DFECFF] p-4">
+    <div className="w-full h-full bg-neutral-3 p-4">
       <div className="flex justify-between items-center">
-        <div>
-          <div className="flex items-center">
-            {labels.map((label, index) => (
-              <div key={index} className="flex items-center mr-4">
+        <div className="flex flex-1 flex-col items-center">
+          {labels.map((label, index) => (
+            <div key={index} className="w-[200px] flex items-center justify-between mr-4">
+              <div className="flex items-center gap-3">
                 <div
                   className={`w-2 h-2 mr-1`}
                   style={{ backgroundColor: colors[index] }}
                 ></div>
-                <span className="text-gray-500">{label}</span>
-                <span className="ml-1 text-gray-700 font-semibold">
-                  {data[index]}
-                </span>
+                <p className="text-[18px] font-poppins font-normal text-text-5">
+                  {label}
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <Select
-            value="Week"
-            options={[
-              {
-                label: "Week",
-                value: "Week",
-              },
-              {
-                label: "Month",
-                value: "Month",
-              },
-              {
-                label: "Year",
-                value: "Year",
-              },
-            ]}
-          />
+              <span className="ml-1 text-gray-700 font-semibold">
+                {data[index]}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="mt-4 h-44 flex justify-center">
+      <div className="mt-4 flex justify-center">
         {/* @ts-ignore */}
         <Pie
           data={chartData}
