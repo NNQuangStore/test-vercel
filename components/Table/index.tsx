@@ -23,6 +23,7 @@ enum TableActionEnum {
   delete = "delete",
   pinCode = "pinCode",
   sms = "sms",
+  extendSms = "extendSms",
   statistics = "statistics",
   copy = "copy",
   visible = "visible",
@@ -110,6 +111,8 @@ const Table = ({
         return <Button neutral icon="password" onClick={handleClick} />;
       case "sms":
         return <Button purple icon="sms" onClick={handleClick} />;
+      case "extendSms":
+        return <Button purple icon="extendSms" onClick={handleClick} />;
       case "copy":
         return <Button purple icon="copy" onClick={handleClick} />;
       case "statistics":

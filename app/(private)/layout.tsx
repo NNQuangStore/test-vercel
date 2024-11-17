@@ -1,5 +1,5 @@
-import { HomeLinks } from "@/components/HomeLinks";
-
+import dynamic from "next/dynamic";
+const HomeLinks = dynamic(() => import('@/components/HomeLinks'), { ssr: false });
 
 export default function PrivateLayout({
   children,

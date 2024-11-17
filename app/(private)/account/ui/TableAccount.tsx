@@ -16,6 +16,7 @@ import UpdateAccount, { useUpdateAccountRef } from './UpdateAccount';
 import { useRouter } from 'next/navigation';
 import { setPageLoading } from '@/components/PageLoading';
 import { useGetAccountSalonsByAccountId } from '../salon/services/getAccountSalonsTrigger';
+import ExtendSMSModal, { useExtendSMSModalRef } from './ExtendSmsModal';
 
 export const TableSoftFetchPaging = (params: IApiGetAllAccountParams) => {
   useGetAllAccount(params);
@@ -44,6 +45,7 @@ export interface IUITableAccountItem {
 const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props) => {
   const updateRef = useUpdateAccountRef();
   const priceSMSRef = usePriceSmsModalRef();
+  const extendSMSRef = useExtendSMSModalRef();
   const { data, isLoading } = useGetAllAccount(params);
   const deleteAccount = useDeleteAccount(params);
   const resetPassword = useResetPasswordAccount();
@@ -137,6 +139,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
   };
 
   const onSmsModal = (record: IUITableAccountItem) => priceSMSRef.current?.open(record.id, record);
+  const onExtendSmsModal = (record: IUITableAccountItem) => extendSMSRef.current?.open(record.id, record);
   const onEdit = (record: IUITableAccountItem) => updateRef.current?.open(record.id);
 
   const headers: ColumnsType<IUITableAccountItem> = useMemo(
@@ -174,6 +177,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
       { type: 'delete', onClick: onDelete },
       { type: 'pinCode', onClick: onResetPassword },
       { type: 'sms', onClick: onSmsModal },
+      { type: 'extendSms', onClick: onExtendSmsModal },
     ],
     []
   );
@@ -197,6 +201,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
         pagination={pagination}
       />
       <PriceSmsModal ref={priceSMSRef} params={params} />
+      <ExtendSMSModal ref={extendSMSRef} params={params} />
       {modalContext}
       <UpdateAccount accounts={data?.accounts} ref={updateRef} params={params} />
     </>

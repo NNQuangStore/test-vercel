@@ -31,31 +31,31 @@ const InputArea = ({
 
   if (name) {
     return (
-      <Item name={name} rules={_rule} noStyle >
-        <Item noStyle shouldUpdate>{
-          ({ getFieldError }) => {
-            const _error = getFieldError(name);
-            return (
-              <div className='flex flex-col'>
-                {label && <p className={labelStyle}>{label}{required ? <span className='text-error-1 text-sm font-semibold'>*</span> : null}</p>}
-                <div className="flex w-full relative">
-                  {prefixIcon && <div className='absolute top-[8px] left-[10px] w-[20px] h-[20px]'><IconForInput type={prefixIcon} /></div>}
+      <Item noStyle shouldUpdate>{
+        ({ getFieldError }) => {
+          const _error = getFieldError(name);
+          return (
+            <div className='flex flex-col'>
+              {label && <p className={labelStyle}>{label}{required ? <span className='text-error-1 text-sm font-semibold'>*</span> : null}</p>}
+              <div className="flex w-full relative">
+                {prefixIcon && <div className='absolute top-[8px] left-[10px] w-[20px] h-[20px]'><IconForInput type={prefixIcon} /></div>}
+                <Item name={name} rules={_rule} noStyle >
                   <textarea className={getInputStyle({ disabled, error: !!_error?.length, multiple: true })}
                     placeholder={placeholder}
                     disabled={disabled}
                     rows={3}
                   />
-                  {suffixIcon && <div className='absolute top-[8px] right-[10px] w-[20px] h-[20px]'><IconForInput type={suffixIcon} /></div>}
-                </div>
-                {!!_error.length &&
-                  <div className="flex flex-col gap-1">
-                    {_error.map(o => <ErrorText key={o} msg={o} />)}
-                  </div>}
+                </Item>
+                {suffixIcon && <div className='absolute top-[8px] right-[10px] w-[20px] h-[20px]'><IconForInput type={suffixIcon} /></div>}
               </div>
-            )
-          }
-        }</Item>
-      </Item >
+              {!!_error.length &&
+                <div className="flex flex-col gap-1">
+                  {_error.map(o => <ErrorText key={o} msg={o} />)}
+                </div>}
+            </div>
+          )
+        }
+      }</Item>
     )
   }
 

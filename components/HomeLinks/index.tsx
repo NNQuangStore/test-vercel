@@ -189,3 +189,5 @@ export function HomeLinks() {
     </>
   );
 }
+
+export default HomeLinks;

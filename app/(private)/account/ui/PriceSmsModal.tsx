@@ -61,7 +61,7 @@ const PriceSmsModal = forwardRef<Ref, PriceSmsModalProps>(({ }, ref) => {
             <Spin spinning={updatePrice.pending}>
                 <Form form={form} className="flex flex-col gap-8" onFinish={handleFinish}>
                     <div className="flex flex-col gap-6 ">
-                        <div className="text-text-5 font-medium text-2xl">Reset Tyra Dhillon accounts Password?</div>
+                        <div className="text-text-5 font-medium text-2xl">Price SMS</div>
                         <div className="flex flex-col gap-4">
                             <Form.Item noStyle name={'accountId'}><input type="hidden" /></Form.Item>
                             <Input disabled name={'ownerName'} label="Agent Name" />

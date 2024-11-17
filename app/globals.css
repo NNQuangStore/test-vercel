@@ -222,6 +222,9 @@
 .antd-tabs-custom .ant-tabs-ink-bar {
   height: 3px !important;
 }
+.antd-tabs-custom .ant-tabs-nav {
+  margin-bottom: 8px;
+}
 
 /* #endregion*/
 

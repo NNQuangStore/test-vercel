@@ -23,6 +23,7 @@ import Setting from "./setting";
 import EditWhite from "./editWhite";
 import DeleteSM from "./deleteSM";
 import Reset from "./reset";
+import ExtendSMS from "./extend-sms";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -40,6 +41,7 @@ export const dataIcons = {
   deleteSM: DeleteSM,
   password: Password,
   sms: SMS,
+  extendSms: ExtendSMS,
   copy: Copy,
   copySecondary: () => <Copy fill="#05BBA5" />,
   report: Report,

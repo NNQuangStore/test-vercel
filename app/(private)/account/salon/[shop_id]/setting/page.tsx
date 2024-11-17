@@ -1,11 +1,8 @@
-'use client'
-import { useParams } from "next/navigation";
+import dynamic from "next/dynamic";
 
+const SettingTabs = dynamic(() => import('./ui/Tabs'), {
+  loading: () => <p>Loading...</p>,
+});
 export default function Page() {
-  const { shop_id = '' } = useParams();
-  return (
-    <div>
-      salon setting hehe {shop_id}
-    </div>
-  )
-}
+  return <SettingTabs />;
+};
