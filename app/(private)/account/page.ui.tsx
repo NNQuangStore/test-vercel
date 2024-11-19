@@ -62,7 +62,6 @@ export default function Page() {
             </>
           </Form>
           <TableAccount keyword={keyword} pageSize={pageSize} page={pageIndex} onChangePagination={onChangePagination} />
-          <div style={{ display: 'none' }}><TableSoftFetchPaging keyword={keyword} pageSize={pageSize} page={pageIndex + 1} /></div>
         </div>
       </Content>
     </Layout>

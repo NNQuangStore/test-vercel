@@ -26,9 +26,5 @@ const PageLoading = forwardRef<Ref>(({ }, ref) => {
   )
 })
 
-export const LoadingUI = () => <Modal open closable={false} width={300} classNames={{
-  content: '!bg-transparent !shadow-none opacity-70',
-  body: 'flex items-center justify-center'
-}} ><Loading /></Modal>;
 PageLoading.displayName = 'PageLoading';
 export default PageLoading;

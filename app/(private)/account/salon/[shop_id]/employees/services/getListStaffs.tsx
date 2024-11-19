@@ -1,10 +1,10 @@
 import { paramsPasser, request } from "@/request";
 import useSWR, { SWRResponse } from "swr";
 
-const key = "/api/v1/admin/staff";
+const key = "/api/v1/staff/list";
 export type IApiGetListStaffParams = {
-  page: number;
-  pageSize: number;
+  page?: number;
+  pageSize?: number;
 };
 
 export interface IStaffItem {
@@ -39,6 +39,7 @@ export interface IStaffItem {
   dob: string;
   createDate: string;
   salary: string;
+  urlImage: string;
 }
 
 export const useGetListStaff = (

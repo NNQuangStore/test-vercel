@@ -216,7 +216,7 @@ const Button = ({ classNameText, className, children, secondary, danger, success
     }
     if (primary) {
       if (outline) return <IconForButton outline type={icon as any} />;
-      return <IconForButton type={icon as any} />;
+      return <IconForButton primary type={icon as any} />;
     }
 
     if (outline) {

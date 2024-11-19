@@ -4,12 +4,12 @@ import IconForModal from "./icons";
 
 interface Props extends ModalProps { };
 
-const Modal: React.FC<Props> = ({ children, ...props }) => {
+const Modal: React.FC<Props> = ({ children, centered = true, ...props }) => {
 
     return (
         <ModalAntd
             {...props}
-            centered
+            centered={centered}
             title={null}
             footer={null}
             closeIcon={<div onClick={props.onClose}><IconForModal type="close" /></div>}

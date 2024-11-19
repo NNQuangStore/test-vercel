@@ -7,4 +7,5 @@ export type ButtonIconProps = {
   neutral?: boolean;
   purple?: boolean;
   fill?: string;
+  primary?: boolean;
 };

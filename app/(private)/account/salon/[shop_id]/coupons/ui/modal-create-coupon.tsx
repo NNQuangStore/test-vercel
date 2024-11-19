@@ -14,11 +14,11 @@ import { generateRandomNumberCode } from '@/utils/random';
 import { DatePicker, Form, Spin } from 'antd';
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { useSalonContext } from '../../../services/useDetailContext';
-import { CouponFormValues } from '../[coupon_id]/edit/page';
 import { IApiCreateCouponBodyData, useCreateCoupon } from '../services/createCoupon';
 import { COUPON_DISCOUNT_TYPE } from '../services/getListCouponByShop';
 import ExpireDatePicker from './ExpireDatePicker';
 import ImageHandler from './image-handler';
+import { CouponFormValues } from '../[coupon_id]/edit/page.ui';
 const classDatePickerCustom: string =
   "!w-full !py-[6px] !px-[10px] !rounded-[4px] !border !border-border-3 !bg-neutral-3 focus:!border-primary-5 focus:!shadow-btn-secondary !h-[48px]  !text-text-5 !text-lg !font-normal date-picker-custom";
 

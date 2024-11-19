@@ -24,6 +24,8 @@ import EditWhite from "./editWhite";
 import DeleteSM from "./deleteSM";
 import Reset from "./reset";
 import ExtendSMS from "./extend-sms";
+import Close from "./close";
+import Publish from "./publish";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -55,6 +57,8 @@ export const dataIcons = {
   backPageWhite: () => <BackPage fill="#fff" />,
   setting: Setting,
   reset: Reset,
+  close: Close,
+  publish: Publish,
 };
 
 type IResult = {

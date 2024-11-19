@@ -1,9 +1,9 @@
 import { Form, FormInstance } from 'antd';
 import React from 'react'
 import CouponUpload from './coupon-upload';
-import { CouponFormValues } from '../[coupon_id]/edit/page';
 import CouponUI from './CouponUI';
 import { COUPON_DISCOUNT_TYPE } from '../services/getListCouponByShop';
+import { CouponFormValues } from '../[coupon_id]/edit/page.ui';
 const ImageHandler = ({ form }: { form: FormInstance }) => {
   const imageOption = Form.useWatch('imageOption', form);
   if (imageOption === 'upload')

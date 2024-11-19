@@ -49,7 +49,7 @@ const SettingTabs: React.FC = () => {
   const handleTabChange = (key: string) => router.push(`/account/salon/${shop_id}/setting?tab=${key}`);
 
   return (
-    <div className="p-6 bg-primary-bg-0">
+    <div className="px-6 pt-4">
       <PageHeader
         title={context.data?.companyName + " Salon"}
         subtitle={"Marketing - " + get(subTitle, [tab], '')}

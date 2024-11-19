@@ -8,6 +8,11 @@ const nextConfig = {
         port: '',
         pathname: '/img/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'icheckins.s3.us-east-2.amazonaws.com',
+        port: '',
+      },
     ],
   },
 };

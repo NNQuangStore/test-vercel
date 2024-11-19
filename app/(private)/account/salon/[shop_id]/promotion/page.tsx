@@ -1,11 +1,8 @@
-'use client'
-import { useParams } from "next/navigation";
-
+import dynamic from "next/dynamic";
+const PageUI = dynamic(() => import('./page.ui'), {
+  loading: () => <p>loading</p>,
+  ssr: false,
+});
 export default function Page() {
-  const { shop_id = '' } = useParams();
-  return (
-    <div>
-      salon promotion hehe {shop_id}
-    </div>
-  )
+  return <PageUI />
 }

@@ -1,10 +1,12 @@
 "use client";
+import clsx from "clsx";
 type Props = {
   checked?: boolean;
   onChange?: (value: boolean) => void;
   indeterminate?: boolean;
   label?: string;
   labelGap?: number | string;
+  className?: string;
 };
 const CheckBox = ({
   indeterminate,
@@ -12,6 +14,7 @@ const CheckBox = ({
   checked,
   label,
   labelGap,
+  className,
 }: Props) => {
   const icon = () => {
     if (indeterminate)
@@ -83,9 +86,7 @@ const CheckBox = ({
   return (
     <>
       <label
-        className={`ant-checkbox-custom flex ${
-          labelGap ? `gap-${labelGap}` : "gap-1"
-        } items-center text-sm font-medium text-text-5 hover:cursor-pointer active:shadow-btn-secondary`}
+        className={clsx('ant-checkbox-custom flex', labelGap ? `gap-${labelGap}` : "gap-1", 'items-center text-sm font-medium text-text-5 hover:cursor-pointer active:shadow-btn-secondary', className || '')}
       >
         <input
           type="checkbox"

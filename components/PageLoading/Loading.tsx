@@ -1,7 +1,9 @@
+'use client'
 
 import React from 'react';
-import { Player } from '@lottiefiles/react-lottie-player';
 import loading from './animation_lntwnftg.json';
+import dynamic from 'next/dynamic';
+const Player = dynamic(() => import("./Player"), { ssr: false });
 
 function LoadingUI() {
   return (
