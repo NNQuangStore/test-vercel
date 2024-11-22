@@ -33,7 +33,7 @@ const SelectRowPerPage: React.FC<SelectRowPerPage> = ({ total, rowPerPageOptions
                 labelRender={labelRender}
             />
             <div className="text-neutral-7">
-                of <span className="font-semibold">{total}</span> bookings
+                of <span className="font-semibold">{total}</span> items
             </div>
         </div>
     )

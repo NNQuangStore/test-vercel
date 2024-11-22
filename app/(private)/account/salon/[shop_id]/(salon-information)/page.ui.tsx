@@ -13,9 +13,10 @@ import { useDeleteSalon } from "../../services/deleteSalonAccount";
 import EditSalon, { useEditSalonDetailRef } from "./ui/edit";
 import { useSalonContext } from "../../services/useDetailContext";
 import { setPageLoading } from "@/components/PageLoading";
+import EmployeeTable from "../employees/ui/EmployeeTable";
 
 export default function Page() {
-  const { shop_id = "" } = useParams();
+  const { shop_id = "" } = useParams<{ shop_id: string }>();
   const { data, mutate } = useSalonContext();
   const router = useRouter();
   const modalEditRef = useEditSalonDetailRef();
@@ -44,6 +45,30 @@ export default function Page() {
     router.push(`/account/salon/${shop_id}/setting`);
   };
 
+  const onCopyLink = (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff') => {
+    if (!data) return;
+    let link = '';
+    switch (type) {
+      case 'scheduler':
+        link = `https://schedule.ontiloo.com/${data.apiKey}`;
+        break;
+      case 'booking':
+        link = `https://booking.ontiloo.com/${data.apiKey}`;
+        break;
+      case 'web-staff':
+        link = `https://staff.ontiloo.com`;
+        break;
+      case 'gift-card':
+        link = `https://gift.ontiloo.com/store/${data.apiKey}`;
+        break;
+      default:
+        break;
+    }
+    if (!link) return;
+    navigator.clipboard.writeText(link);
+    window.open(link, '_blank');
+  };
+
   return (
     <Layout style={{ height: 'calc(100vh - 65px)' }}>
       <Layout.Sider
@@ -68,6 +93,7 @@ export default function Page() {
           onDelete={onDeleteSalon}
           onSetting={onNavigateToSetting}
           onEdit={onEditSalon}
+          onCopyLink={onCopyLink}
         />
         <SubBarIncomeInfo
           totalIncome={259765.24}
@@ -82,13 +108,13 @@ export default function Page() {
       <Layout.Content style={{ flex: "1", overflowY: "auto" }}>
         <div className="p-4">
           <Statistics
+            shopId={shop_id}
             // @ts-ignore
             statisticsData={mockupDataStatistic}
-            onAddEmployee={() => undefined}
             onAddCustomer={() => undefined}
             onChangeDateRangePicker={() => undefined}
           />
-          <EmployeeList />
+          <EmployeeTable shopId={shop_id} />
         </div>
       </Layout.Content>
       {modalContext}

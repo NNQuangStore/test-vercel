@@ -5,6 +5,7 @@ const key = "/api/v1/staff/list";
 export type IApiGetListStaffParams = {
   page?: number;
   pageSize?: number;
+  keyword?: string | null;
 };
 
 export interface IStaffItem {
@@ -44,7 +45,7 @@ export interface IStaffItem {
 
 export const useGetListStaff = (
   shopId: string,
-  params: IApiGetListStaffParams
+  params: IApiGetListStaffParams,
 ): SWRResponse<IStaffItem[], any, any> => {
   return useSWR(key + shopId + paramsPasser(params), async () => {
     try {

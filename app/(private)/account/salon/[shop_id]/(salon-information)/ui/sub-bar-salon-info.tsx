@@ -1,3 +1,4 @@
+import TooltipIconButton from "@/app/(private)/account/[account_id]/ui/TooltipIconButton";
 import Button from "@/components/Button";
 import React from "react";
 
@@ -9,6 +10,7 @@ interface SubBarSalonInfoProps {
   onDelete: () => void;
   onSetting: () => void;
   onEdit: () => void;
+  onCopyLink: (type: "scheduler" | "booking" | "gift-card" | "web-staff") => void;
 }
 
 const SubBarSalonInfo: React.FC<SubBarSalonInfoProps> = ({
@@ -19,6 +21,7 @@ const SubBarSalonInfo: React.FC<SubBarSalonInfoProps> = ({
   onDelete,
   onSetting,
   onEdit,
+  onCopyLink,
 }) => {
 
   return (
@@ -27,6 +30,13 @@ const SubBarSalonInfo: React.FC<SubBarSalonInfoProps> = ({
       <p>{phone}</p>
       <p>{email}</p>
       <p>{address}</p>
+
+      <div className="flex items-center gap-4">
+        <TooltipIconButton onClick={() => onCopyLink('scheduler')} type="calendarIconSecondary" tooltipText="Schedule Book" />
+        <TooltipIconButton onClick={() => onCopyLink('booking')} type="calendarCustomerIconSecondary" tooltipText="Customer Book" />
+        <TooltipIconButton onClick={() => onCopyLink('gift-card')} type="giftCardIconSecondary" tooltipText="Gift Card Online" />
+        <TooltipIconButton onClick={() => onCopyLink('web-staff')} type="adminMobileIconSecondary" tooltipText="Admin Mobile Web" />
+      </div>
 
       <div className="flex justify-between mt-4 gap-4">
         <Button

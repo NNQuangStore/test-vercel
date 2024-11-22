@@ -8,6 +8,7 @@ import { mockupChartData } from "@/app/(private)/(dashboard)/ui/stats";
 import { Col } from "antd";
 import DateRangePickerComponent from "./date-range-picker";
 import { Dayjs } from "dayjs";
+import NewEmployee from "../../employees/ui/NewEmployee";
 
 type StatisticsDataKeys = "employee" | "tickets" | "customer" | "sms_sent";
 
@@ -15,7 +16,7 @@ interface StatisticsProps {
   statisticsData: {
     [keys in StatisticsDataKeys]: StatisticsItemChartProps;
   };
-  onAddEmployee: () => void;
+  shopId?: string;
   onAddCustomer: () => void;
   onChangeDateRangePicker: (
     dates: null | (Dayjs | null)[],
@@ -25,7 +26,7 @@ interface StatisticsProps {
 
 const Statistics: React.FC<StatisticsProps> = ({
   statisticsData,
-  onAddEmployee,
+  shopId,
   onAddCustomer,
   onChangeDateRangePicker,
 }) => {
@@ -35,9 +36,7 @@ const Statistics: React.FC<StatisticsProps> = ({
         <h2 className="text-xl font-semibold mb-4">Statistics</h2>
         <div className="flex gap-2">
           <DateRangePickerComponent onChange={onChangeDateRangePicker} />
-          <Button primary icon="plus" onClick={onAddEmployee}>
-            Add Employee
-          </Button>
+          <NewEmployee shopId={shopId} />
           <Button primary icon="plus" onClick={onAddCustomer}>
             Add Customer
           </Button>

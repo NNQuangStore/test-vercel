@@ -26,6 +26,7 @@ import Reset from "./reset";
 import ExtendSMS from "./extend-sms";
 import Close from "./close";
 import Publish from "./publish";
+import Calendar from "./calendar";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -59,6 +60,7 @@ export const dataIcons = {
   reset: Reset,
   close: Close,
   publish: Publish,
+  calendar: Calendar,
 };
 
 type IResult = {

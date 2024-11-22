@@ -28,6 +28,7 @@ enum TableActionEnum {
   copy = "copy",
   visible = "visible",
   custom = "custom",
+  calendar = "calendar",
 }
 type TypeActionKeys = keyof typeof TableActionEnum;
 
@@ -117,6 +118,8 @@ const Table = ({
         return <Button purple icon="copy" onClick={handleClick} />;
       case "statistics":
         return <Button neutral icon="report" onClick={handleClick} />;
+      case "calendar":
+        return <Button neutral icon="calendar" onClick={handleClick} />;
       case "custom":
         return component ? component(record) : null;
       default:
