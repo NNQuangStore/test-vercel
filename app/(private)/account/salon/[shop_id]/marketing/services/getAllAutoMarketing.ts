@@ -12,6 +12,7 @@ export interface IAllAutoMarketingItem {
   status: number;
   preSentSmsDay: number;
   createDate: number;
+  maximumSms: number;
 }
 
 const key = '/api/v1/marketing/auto-marketing';

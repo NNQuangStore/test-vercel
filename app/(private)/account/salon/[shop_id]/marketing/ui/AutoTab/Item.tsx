@@ -78,15 +78,22 @@ const AutoMarketingItem = ({ name, value, shopId = '' }: Props) => {
             </Form.Item>
           </div>
           <div className='flex flex-col gap-2'>
+            <p className={labelStyle}>Maximum Sms</p>
+            <Form.Item noStyle name={[name, 'maximumSms']}>
+              <NumberInput placeholder='Maximum Sms' />
+            </Form.Item>
+          </div>
+          <div className='flex flex-col gap-2'>
             <p className={labelStyle}>Message</p>
             <Form.Item noStyle name={[name, 'contentSms']}>
               <AreaInputSuggest suggestions={[
-                { label: "Name", value: '$name' },
-                { label: "Business name", value: '$businessName' },
-                { label: "Service name", value: '$serviceName' },
-                { label: "Link coupon", value: '$linkCoupon' },
-                { label: "Birthday", value: '$birthday' },
-              ]} />
+                { label: "Customer name", value: "${customerName}" },
+                { label: "Business name", value: "${businessName}" },
+                { label: "Link coupon", value: "${linkCoupon}" },
+                { label: "Link booking", value: "${linkBooking}" },
+                { label: "Link reminder", value: "${linkReminder}" },
+              ]}
+              />
             </Form.Item>
           </div>
           <div />
