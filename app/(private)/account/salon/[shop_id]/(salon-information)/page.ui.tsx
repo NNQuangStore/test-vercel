@@ -53,7 +53,7 @@ export default function Page() {
         link = `https://schedule.ontiloo.com/${data.apiKey}`;
         break;
       case 'booking':
-        link = `https://booking.ontiloo.com/${data.apiKey}`;
+        link = `https://booking.ontiloo.com/v2/${data.apiKey}`;
         break;
       case 'web-staff':
         link = `https://staff.ontiloo.com`;
@@ -96,13 +96,13 @@ export default function Page() {
           onCopyLink={onCopyLink}
         />
         <SubBarIncomeInfo
-          totalIncome={259765.24}
-          cardFee={1000000}
-          creditCard={2000000}
-          cash={1000000}
-          giftCard={1000000}
-          loyalty={2000000}
-          other={1229898}
+          totalIncome={0}
+          cardFee={0}
+          creditCard={0}
+          cash={0}
+          giftCard={0}
+          loyalty={0}
+          other={0}
         />
       </Layout.Sider>
       <Layout.Content style={{ flex: "1", overflowY: "auto" }}>

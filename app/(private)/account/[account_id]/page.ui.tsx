@@ -81,7 +81,7 @@ export default function Page() {
         link = `https://schedule.ontiloo.com/${record.apiKey}`;
         break;
       case 'booking':
-        link = `https://booking.ontiloo.com/${record.apiKey}`;
+        link = `https://booking.ontiloo.com/v2/${record.apiKey}`;
         break;
       case 'web-staff':
         link = `https://staff.ontiloo.com`;
