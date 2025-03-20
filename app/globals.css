@@ -143,6 +143,7 @@
   font-style: normal;
   font-weight: 400;
   line-height: 22px;
+  padding: 18px 8px;
 }
 
 .ant-table-custom.ant-table-wrapper .ant-table-tbody > tr > td.text-link {

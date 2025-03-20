@@ -1,4 +1,6 @@
+'use client';
 import Table from "@/components/Table";
+import { formatMoney } from "@/utils/format";
 import React from "react";
 
 export interface CustomerInfo {
@@ -17,10 +19,10 @@ const CampaignCustomerTable: React.FC<CampaignCustomerTableProps> = ({
   value = [],
   onChange = () => undefined,
 }) => {
-  const onDelete = (record: CustomerInfo) => {
-    const newValue = value.filter(o => o.key !== record.key);
-    onChange(newValue);
-  };
+  // const onDelete = (record: CustomerInfo) => {
+  //   const newValue = value.filter(o => o.key !== record.key);
+  //   onChange(newValue);
+  // };
 
   const columns = [
     {
@@ -44,12 +46,18 @@ const CampaignCustomerTable: React.FC<CampaignCustomerTableProps> = ({
       key: "point",
       render: () => 0,
     },
+    {
+      title: "Spent",
+      dataIndex: "spent",
+      key: "spent",
+      render: (value: number) => formatMoney(value),
+    },
   ];
   return (
     <Table
       data={value}
       columns={columns}
-      actions={[{ type: "delete", onClick: onDelete }]}
+      // actions={[{ type: "delete", onClick: onDelete }]}
     />
   );
 };

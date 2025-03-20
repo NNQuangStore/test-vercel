@@ -37,7 +37,8 @@ export interface IUITableAccountItem {
   email: string;
   ownerName: string;
   phone: string;
-  registerDate: string;
+  address: string;
+  createdDate: string;
   status: string;
   businessName: string;
   salonQuantity: string;
@@ -63,7 +64,8 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
       } else {
         router.push(`account/${record.id}`);
       }
-    } catch (error) { } finally {
+    } catch (error) {
+    } finally {
       setPageLoading(false);
     }
   };
@@ -71,16 +73,19 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
   const accounts: IUITableAccountItem[] = useMemo(() => {
     if (!data?.accounts?.length) return [];
     const start = params.page * params.pageSize - params.pageSize;
-    return data?.accounts.map((o, index) => ({
-      index: start + index + 1,
-      id: o.id,
-      email: o.email,
-      businessName: o.businessName,
-      ownerName: o.firstName + ' ' + o.lastName,
-      phone: o.phone ? formatPhoneNumber(o.phone?.replace('+1', '')) : '--',
-      registerDate: moment(o.registerDate).format('MM-DD-YYYY'),
-      status: o.status === 1 ? 'active' : '--',
-    } as IUITableAccountItem)
+    return data?.accounts.map(
+      (o, index) =>
+        ({
+          index: start + index + 1,
+          id: o.id,
+          email: o.email,
+          businessName: o.businessName,
+          address: o.address,
+          ownerName: o.firstName + ' ' + o.lastName,
+          phone: o.phone ? formatPhoneNumber(o.phone?.replace('+1', '')) : '--',
+          createdDate: moment(o.createdDate).format('MM-DD-YYYY'),
+          status: o.status === 1 ? 'active' : '--',
+        } as IUITableAccountItem)
     );
   }, [data, params]);
 
@@ -144,27 +149,36 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
 
   const headers: ColumnsType<IUITableAccountItem> = useMemo(
     () => [
-      { title: 'Order', dataIndex: 'index' },
-      { title: 'Business Name (DBA)', dataIndex: 'businessName' }, // New column
-      { title: 'Owner Name', dataIndex: 'ownerName' },
+      {
+        title: 'Business Name (DBA)',
+        dataIndex: 'businessName',
+        width: 250,
+        className: 'text-link',
+        render: (value, record) => (
+          <button className='text-link hover:underline' onClick={() => onViewDetail(record)}>
+            {value}
+          </button>
+        ),
+      }, // New column
+      { title: 'Owner Name', dataIndex: 'ownerName', width: 200 },
       {
         title: 'Owner Email',
         dataIndex: 'email',
         className: 'text-link',
         render: (value, record) => (
-          <button onClick={() => onViewDetail(record)} className="text-link hover:underline" type="button">
+          <button className='text-link hover:underline' onClick={() => onViewDetail(record)}>
             {value}
           </button>
         ),
       },
-      { title: 'Owner Phone', dataIndex: 'phone' },
-      { title: 'Register Date', dataIndex: 'registerDate' },
-      { title: 'Salon Quantity', dataIndex: 'salonQuantity' }, // New column
+      { title: 'Owner Phone', dataIndex: 'phone', width: 150 },
+      { title: 'Address', dataIndex: 'address', width: 200 },
+      { title: 'Register Date', dataIndex: 'createdDate', width: 150 },
       {
         title: 'Status',
         dataIndex: 'status',
         render(value, record) {
-          return <Switch value={value === 'active'} labelOn="Active" labelOff="Pending" onClick={() => onLock(record)} />;
+          return <Switch value={value === 'active'} labelOn='Active' labelOff='Pending' onClick={() => onLock(record)} />;
         },
       },
     ],
@@ -193,7 +207,7 @@ const TableAccount = ({ onChangePagination = () => undefined, ...params }: Props
   return (
     <>
       <Table
-        rowKey={(record: any) => record.shopName}
+        rowKey={(record) => record.id}
         loading={deleteAccount.pending || lockAccount.pending || resetPassword.pending || isLoading}
         actions={actions}
         data={accounts}

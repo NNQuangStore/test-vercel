@@ -21,6 +21,10 @@ import giftCardIcon from "./giftCardIcon";
 import adminMobileIcon from "./adminMobileIcon";
 import AdminMobileIcon from "./adminMobileIcon";
 import IcPlay from "./icPlay";
+import IcPhone from "./icPhone";
+import IcEmail from "./icEmail";
+import IcGroup from "./icGroup";
+import IcCopy from "./icCopy";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -49,6 +53,10 @@ export const dataIcons = {
   adminMobileIcon,
   adminMobileIconSecondary: () => <AdminMobileIcon fill="#007185" />,
   play: IcPlay,
+  phone: IcPhone,
+  email: IcEmail,
+  group: IcGroup,
+  copy: IcCopy,
 };
 
 type IResult = {

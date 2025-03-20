@@ -13,8 +13,8 @@ export interface IAccountListItemData {
   city: string;
   password: string;
   zipCode: string;
-  confirmCode: string;
-  registerDate: number;
+  confirmCode: string;  
+  createdDate  : number;
   numberLoginFail: number;
   role: number;
   status: number;

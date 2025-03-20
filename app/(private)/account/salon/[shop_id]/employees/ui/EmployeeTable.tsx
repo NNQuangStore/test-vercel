@@ -27,18 +27,25 @@ interface IUIEmployeeItem {
   position: string;
   createDate: string;
 }
-const mapping = (o: IStaffItem) => ({
-  id: o.id,
-  key: o.id?.toString() || '',
-  firstName: o.firstName,
-  lastName: o.lastName,
-  phone: formatPhoneNumber(o.phone),
-  email: o.email,
-  pinCode: o.pin?.toString() || '--',
-  salary: 0,
-  position: o.positionName,
-  createDate: '--',
-} as IUIEmployeeItem);
+const mapping = (o: IStaffItem) =>
+  ({
+    id: o.id,
+    key: o.id?.toString() || '',
+    firstName: o.firstName,
+    lastName: o.lastName,
+    phone: formatPhoneNumber(o.phone),
+    email: o.email,
+    pinCode: o.pin?.toString() || '--',
+    salary: 0,
+    position: o.positionName,
+    createDate: '--',
+  } as IUIEmployeeItem);
+
+const optionSelect = [
+  { value: 'ALL', label: 'All Position' },
+  { value: 'ADMIN', label: 'Admin' },
+];
+
 const EmployeeTable = ({ shopId = '' }: Props) => {
   const [modalRef, modalContext] = useConfirmModal();
   const detailRef = useEditEmployeeRef();
@@ -51,72 +58,83 @@ const EmployeeTable = ({ shopId = '' }: Props) => {
 
   const columns: ColumnsType<IUIEmployeeItem> = [
     {
-      title: "First Name",
-      dataIndex: "firstName",
-      key: "firstName",
+      title: 'First Name',
+      dataIndex: 'firstName',
+      key: 'firstName',
       width: 200,
       className: 'text-link',
       render: (value, record) => (
-        <button onClick={() => detailRef.current?.open(record.id)} className="text-link hover:underline" type="button">
+        <button onClick={() => detailRef.current?.open(record.id)} className='text-link hover:underline' type='button'>
           {value}
         </button>
       ),
     },
     {
-      title: "Last Name",
-      dataIndex: "lastName",
-      key: "lastName",
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      key: 'lastName',
+      width: 200,
     },
-    { title: "Phone", dataIndex: "phone", key: "phone", width: 200 },
-    { title: "Email", dataIndex: "email", key: "email", width: 200 },
+    { title: 'Phone', dataIndex: 'phone', key: 'phone', width: 200 },
+    { title: 'Email', dataIndex: 'email', key: 'email', width: 200 },
+    { title: 'DOB', dataIndex: 'dob', key: 'dob', width: 200 },
     {
-      title: "PIN Code",
-      dataIndex: "pinCode",
-      key: "pinCode",
-    },
-    {
-      title: "Position",
-      dataIndex: "position",
-      key: "position",
+      title: 'PIN Code',
+      dataIndex: 'pinCode',
+      key: 'pinCode',
     },
     {
-      title: "Create Date",
-      dataIndex: "createDate",
-      key: "createDate",
+      title: 'Position',
+      dataIndex: 'position',
+      key: 'position',
+    },
+    {
+      title: 'Create Date',
+      dataIndex: 'createDate',
+      key: 'createDate',
     },
   ];
 
-  const onSearch = (values: { keyword: string, status: string }) => setKeyword(values.keyword || null);
+  const onSearch = (values: { keyword: string; phone: string; status: string }) => setKeyword(values.keyword || null);
   const onEdit = (record: IUIEmployeeItem) => detailRef.current?.open(record.id);
-  const onSchedule = (record: IUIEmployeeItem) => scheduleRef.current?.open(record.id);
-  const onDelete = (record: IUIEmployeeItem) => modalRef.current?.openModal({
-    title: 'Are you sure want to delete this staff?',
-    subTitle: `Staff: ${record.firstName}`,
-    okText: 'Yes',
-    cancelText: 'No',
-    onConfirm: async () => {
-      setPageLoading(true);
-      try {
-        await deleteStaff.call(record.id);
-      } catch (error) {
-      } finally {
-        setPageLoading(false);
-      }
-    },
-  });
+  // const onSchedule = (record: IUIEmployeeItem) => scheduleRef.current?.open(record.id);
+  const onDelete = (record: IUIEmployeeItem) =>
+    modalRef.current?.openModal({
+      title: 'Are you sure want to delete this staff?',
+      subTitle: `Staff: ${record.firstName}`,
+      okText: 'Yes',
+      cancelText: 'No',
+      onConfirm: async () => {
+        setPageLoading(true);
+        try {
+          await deleteStaff.call(record.id);
+        } catch (error) {
+        } finally {
+          setPageLoading(false);
+        }
+      },
+    });
 
   return (
     <div className='flex flex-col gap-4'>
       <Form form={form} onFinish={onSearch}>
         <>
-          <div className="flex gap-6">
-            <div className="w-full">
+          <div className='flex gap-6'>
+            <div className='w-full'>
               <Form.Item name={'keyword'} noStyle>
-                <Input placeholder='staff name, phone or email' suffixIcon="searchIcon" onChange={(text) => !text && setKeyword('')} />
+                <Input placeholder='Employee Name' suffixIcon='searchIcon' onChange={(text) => !text && setKeyword('')} />
               </Form.Item>
+              {/* <Form.Item name={'phone'} noStyle>
+                <Input placeholder='Last 4 digits phone number' suffixIcon='searchIcon' onChange={(text) => !text && setKeyword('')} />
+              </Form.Item>
+              <Form.Item name={'status'} noStyle>
+                <Select options={optionSelect} />
+              </Form.Item> */}
             </div>
-            <div className="min-w-36">
-              <Button type="submit" fullWidth secondary>Search</Button>
+            <div className='min-w-36'>
+              <Button type='submit' fullWidth secondary>
+                Search
+              </Button>
             </div>
           </div>
         </>
@@ -126,16 +144,16 @@ const EmployeeTable = ({ shopId = '' }: Props) => {
         columns={columns}
         data={employees}
         actions={[
-          { type: "edit", onClick: onEdit },
-          { type: "delete", onClick: onDelete },
-          { type: "calendar", onClick: onSchedule },
+          { type: 'edit', onClick: onEdit },
+          { type: 'delete', onClick: onDelete },
+          // { type: 'calendar', onClick: onSchedule },
         ]}
       />
       <EditEmployee shopId={shopId} ref={detailRef} />
       <ScheduleEmployee shopId={shopId} ref={scheduleRef} />
       {modalContext}
     </div>
-  )
-}
+  );
+};
 
 export default EmployeeTable;

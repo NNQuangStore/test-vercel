@@ -43,6 +43,7 @@ const items: MenuItem[] = [
   getItem("Promotion", "promotion", NavIcon.PromotionIcon, undefined, true),
   getItem("Reminder Booking", "reminder-booking", NavIcon.ReminderBookingIcon),
   getItem("Setting", "setting", NavIcon.SettingIcon),
+  getItem("Report SMS", "report-sms", NavIcon.ReportSmsIcon),
 ];
 const navStyle = {
   ...poppins.style,
@@ -63,6 +64,7 @@ const MenuNav = () => {
     if (pathName.includes("/promotion")) return ["promotion"];
     if (pathName.includes("/reminder-booking")) return ["reminder-booking"];
     if (pathName.includes("/setting")) return ["setting"];
+    if (pathName.includes("/report-sms")) return ["report-sms"];
     return [""];
   }, [pathName]);
 
@@ -74,6 +76,7 @@ const MenuNav = () => {
     if (pathName.includes("/promotion")) return "promotion";
     if (pathName.includes("/reminder-booking")) return "reminder-booking";
     if (pathName.includes("/setting")) return "setting";
+    if (pathName.includes("/report-sms")) return "report-sms";
   }, [pathName]);
 
   return (
