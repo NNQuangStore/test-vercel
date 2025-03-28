@@ -13,6 +13,7 @@ import SelectTagsInput from './SelectTagsInput';
 import { ICustomersByGroupV2Params, useGetCustomersByGroupV2 } from '../../../customers/services/getCustomersByGroupV2';
 import { CAMPAIGN_GROUP_TYPE } from '../../services/customerFilterConstant';
 import NumberInput from '@/components/Input/NumberInput';
+import SelectCustomersManual from './SelectCustomersManual';
 
 export enum TYPE_HANDLER_CUSTOMER {
   ALL = 'ALL',
@@ -41,9 +42,8 @@ type Props = {
   edit?: boolean;
   formFilter?: FormInstance<any>;
   shopId?: string;
-  form?: FormInstance<any>;
 };
-const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit, formFilter, form }: Props) => {
+const CampaignCustomerTableToolBar = ({ value, shopId, onChange = () => undefined, edit, formFilter }: Props) => {
   const fetchList = useGetCustomersByGroupV2(shopId);
   const modalFilter = useRef<FilterModalRef>(null);
   const onDownloadTemplate = () => {
@@ -114,6 +114,9 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
           phone: formatPhoneNumber(o.customerPhone),
           email: o.email,
           point: o.point || 0,
+          dob: o.dob,
+          lastTimeVisit: o.lastTimeVisit,
+          spent: o.amountSpend || 0,
         }))
       );
     } catch (error) {
@@ -125,7 +128,10 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
     const data = formFilter?.getFieldsValue();
     modalFilter.current?.open(data?.filterCustomerGroup);
   };
-
+  const onChangeTypeGroup = () => {
+    onChange?.([]);
+    formFilter?.resetFields();
+  };
   return (
     <div className='flex w-full flex-col'>
       <div className='flex justify-between items-center'>
@@ -136,7 +142,7 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
       </div>
       <div className='bg-neutral-3 mt-2 p-4'>
         <Form.Item name={'typeGroup'} noStyle>
-          <RadioGroup className='!flex gap-8'>
+          <RadioGroup className='!flex gap-8' onChange={onChangeTypeGroup}>
             <div>
               <Radio value={TYPE_HANDLER_CUSTOMER.ALL} label="All Group's Campaign" />
             </div>
@@ -189,7 +195,7 @@ const CampaignCustomerTableToolBar = ({ shopId, onChange = () => undefined, edit
               </Upload>
             );
           if (typeGroup === TYPE_HANDLER_CUSTOMER.CUSTOM) return <Input suffixIcon='searchIcon' placeholder='Customer phone/name' />;
-          return null;
+          return <SelectCustomersManual shopId={shopId} onSubmit={onChange} value={value} />;
         }}
       </Form.Item>
       <FilterModal formFilter={formFilter} ref={modalFilter} />

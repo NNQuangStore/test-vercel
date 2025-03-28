@@ -66,7 +66,6 @@ export default function Page() {
     setPageLoading(true);
     try {
       const res = await createHooksV2.call(body);
-      console.log('res', res);
       if (res) onBack();
     } catch (error) {
     } finally {
