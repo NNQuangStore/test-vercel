@@ -11,10 +11,11 @@ import { Poppins } from "next/font/google";
 import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ProfileImage from "./ui/profileimage";
 import PageLoading, { pageLoadingRef } from "../PageLoading";
 import Button from "../Button";
+import { getCookie, getCookies } from "cookies-next";
 
 const { Header } = Layout;
 
@@ -44,6 +45,11 @@ const Link = ({ href = "", active = false, label = "" }: LinkProps) => {
   );
 };
 
+enum Role {
+  ADMIN = '0',
+  AGENT = '1'
+}
+
 const navigationItems = [
   {
     label: "Dashboard",
@@ -53,6 +59,7 @@ const navigationItems = [
         fill={active || hover ? colorsSet["text-1"] : "white"}
       />
     ),
+    role: [Role.ADMIN, Role.AGENT]
   },
   {
     label: "Account Summary",
@@ -62,6 +69,7 @@ const navigationItems = [
         fill={active || hover ? colorsSet["text-1"] : "white"}
       />
     ),
+    role: [Role.ADMIN, Role.AGENT]
   },
   {
     label: "Agent Management",
@@ -71,6 +79,7 @@ const navigationItems = [
         fill={active || hover ? colorsSet["text-1"] : "white"}
       />
     ),
+    role: [Role.ADMIN]
   },
   {
     label: "SMS Manager",
@@ -80,6 +89,7 @@ const navigationItems = [
         fill={active || hover ? colorsSet["text-1"] : "white"}
       />
     ),
+    role: [Role.ADMIN]
   },
 ];
 
@@ -87,7 +97,10 @@ export function HomeLinks() {
   const pathname = usePathname();
   const router = useRouter();
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
-  const name = "Danny"; // Replace with the user's name
+  const cookies = getCookies();
+  const name = cookies?.fullName || 'User';
+  const role = (cookies?.role as Role) || Role.AGENT;
+
   const onLogout = async () => {
     try {
       const res = await fetch("api/logout", { method: "POST" });
@@ -125,6 +138,9 @@ export function HomeLinks() {
                   const { icon } = item;
                   const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
                   const isHovered = hoverIndex === index;
+                  const isVisible = item.role.includes(role);
+                  if (!isVisible) return null;
+
                   return (
                     <NextLink
                       key={item.href}

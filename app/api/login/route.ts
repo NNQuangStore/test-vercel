@@ -23,7 +23,11 @@ export async function POST(req: Request) {
       return Response.json(response, {
         status: 200,
         headers: {
-          'Set-Cookie': `sessionToken=${accessToken}; Path=/; HttpOnly=`
+          'Set-Cookie': [
+            `sessionToken=${accessToken}; Path=/; HttpOnly`,
+            `role=${response?.payload?.role || ''}; Path=/;`,
+            `fullName=${response?.payload?.fullName || ''}; Path=/;`
+          ].join(', ')
         }
       });
     }

@@ -78,7 +78,7 @@ const SmsHistoryTable = () => {
         title: 'Send Time',
         dataIndex: 'sendTime',
         width: 150,
-        render: (value) => moment(value).format('MM/DD/YYYY HH:mm'),
+        // render: (value) => moment(value).format('MM/DD/YYYY HH:mm'),
       },
       {
         title: 'Customer Name',
@@ -89,7 +89,7 @@ const SmsHistoryTable = () => {
         title: 'Phone',
         dataIndex: 'phone',
         width: 150,
-        render: (value) => formatPhoneNumber(value),
+        // render: (value) => formatPhoneNumber(value),
       },
       {
         title: 'Content',
