@@ -93,20 +93,24 @@ const navigationItems = [
   },
 ];
 
+const convertName = (name: string) => {
+  return name.split(/(?=[A-Z])/).join(" ");
+};
+
 export function HomeLinks() {
   const pathname = usePathname();
   const router = useRouter();
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const cookies = getCookies();
-  const name = cookies?.fullName || 'User';
   const role = (cookies?.role as Role) || Role.AGENT;
 
+  const name = convertName(cookies?.fullName || 'User');
+
   const onLogout = async () => {
+    router.replace('/login');
     try {
       const res = await fetch("api/logout", { method: "POST" });
-      if (res.ok) {
-        router.replace('/login');
-      }
+      if (res.ok) { }
     } catch (error) { }
   };
 

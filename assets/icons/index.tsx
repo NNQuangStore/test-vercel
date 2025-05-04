@@ -25,6 +25,7 @@ import IcPhone from "./icPhone";
 import IcEmail from "./icEmail";
 import IcGroup from "./icGroup";
 import IcCopy from "./icCopy";
+import IcAccount from "./icAccount";
 
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
@@ -57,6 +58,7 @@ export const dataIcons = {
   email: IcEmail,
   group: IcGroup,
   copy: IcCopy,
+  account: IcAccount,
 };
 
 type IResult = {

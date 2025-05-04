@@ -1,3 +1,4 @@
+import Icon from '@/assets/icons';
 import { Avatar } from 'antd';
 import React from 'react';
 
@@ -17,7 +18,7 @@ const ProfileImage: React.FC<ProfileImageProps> = ({
   return (
     <div className={`flex items-center justify-center ${className}`}>
       {imageLoaded ? (
-        <Avatar src={src || 'Fail'} size={32} alt='P' >{initials}</Avatar>
+        <Avatar src={src || 'Fail'} size={32} alt='P' style={{ backgroundColor: '#fff'}} ><Icon type='account' /></Avatar>
       ) : (
         <div
           className="flex items-center justify-center h-8 w-8 rounded-full text-white font-bold bg-blue-500"
