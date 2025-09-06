@@ -29,6 +29,7 @@ export interface ISalonDetailResData {
 const key = '/api/v1/shop/detail';
 export const useGetSalonDetail = (shopId: string, form?: FormInstance<any>): SWRResponse<ISalonDetailResData | null, any, any> => {
   const swrData = useSWR(shopId ? key + '/' + shopId : null, async (url) => {
+    if (!shopId) return null;
     try {
       const res = await request('GET', url, null, shopId);
       if (res.ok) {

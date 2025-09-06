@@ -231,6 +231,7 @@ const Button = ({ classNameText, className, children, secondary, danger, success
       type={type}
       disabled={disabled}
       onClick={handleClick}
+      style={disabled ? { opacity: 0.5 } : {}}
     >
       {IconComponent}
       <span className={cssText}>{children}</span>

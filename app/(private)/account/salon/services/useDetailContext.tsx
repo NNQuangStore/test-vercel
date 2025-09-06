@@ -11,12 +11,11 @@ export const useSalonContext = () => useContext(SalonDetailContext);
 
 const key = '/api/v1/shop/detail';
 const SalonContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const { shop_id = "" } = useParams();
-  const shopId = shop_id as string;
-  const swr = useSWR(shopId ? key + '/' + shopId : null, async (url) => {
+  const { shop_id = "" } = useParams<{ shop_id: string }>();
+  const swr = useSWR('context_' + (shop_id ? key + '/' + shop_id : null), async (url) => {
     setPageLoading(true);
     try {
-      const res = await request('GET', key, null, shopId);
+      const res = await request('GET', key, null, shop_id);
       if (res.ok) {
         const response: ISalonDetailResData = await res.json();
         return response;

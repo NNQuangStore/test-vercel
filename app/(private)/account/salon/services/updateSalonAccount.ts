@@ -3,7 +3,7 @@ import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
 
 export interface IApiUpdateSalonDetail {
-  accountId: number;
+  accountId?: number;
   shopId: number;
   address: string;
   city: string;

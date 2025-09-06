@@ -13,6 +13,7 @@ import { ISalonDetailResData, useGetSalonDetail } from "../../../services/getSal
 import { IApiUpdateSalonDetail, useUpdateSalonAccount } from "../../../services/updateSalonAccount";
 
 interface IFormValues {
+  shopId: number;
   companyName: string;
   email: string;
   phone: string;
@@ -40,16 +41,12 @@ const EditSalon = forwardRef<Ref, Props>(({ mutate }, ref) => {
   const [shopId, setShopId] = useState<string | null>(null);
   const editHooks = useUpdateSalonAccount();
   const [form] = Form.useForm();
-
-  const { isLoading, data: salonDetail, isValidating } = useGetSalonDetail(shopId || '', form);
-
   const handleClose = () => setShopId(null);
 
   const handleFinish = async (values: IFormValues) => {
-    if (!salonDetail) return;
+    if (!values.shopId) return;
     const data: IApiUpdateSalonDetail = {
-      accountId: salonDetail.accountId,
-      shopId: salonDetail.id,
+      shopId: values.shopId,
       address: values.address,
       city: values.city,
       email: values.email,
@@ -73,7 +70,7 @@ const EditSalon = forwardRef<Ref, Props>(({ mutate }, ref) => {
       setShopId(_shopId);
       if (salonDetail) {
         const { companyName, email, phone, address, city, state, zip, timeZone } = salonDetail;
-        form?.setFieldsValue({ companyName, email, phone, address, city, state, zipCode: zip, timeZone });
+        form?.setFieldsValue({ companyName, email, phone, address, city, state, zipCode: zip, timeZone, shopId: salonDetail.id });
       }
     },
     close: handleClose
@@ -82,10 +79,11 @@ const EditSalon = forwardRef<Ref, Props>(({ mutate }, ref) => {
   return (
     <>
       <Modal open={!!shopId} destroyOnClose={true} width={900} onClose={handleClose}>
-        <Spin spinning={isValidating || isLoading || editHooks.pending}>
+        <Spin spinning={editHooks.pending}>
           <Form form={form} onFinish={handleFinish} className="flex flex-col gap-8">
+            <Form.Item name={'shopId'} noStyle />
             <div className="flex flex-col gap-6 ">
-              <div className="text-text-5 font-medium text-2xl">Add Account</div>
+              <div className="text-text-5 font-medium text-2xl">Edit Account</div>
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-2 gap-6">
                   <div className="col-span-2 sm:col-span-1">

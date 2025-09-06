@@ -29,7 +29,7 @@ export default function Page() {
   const modalEditRef = useEditSalonDetailRef();
   const [modalRef, modalContext] = useConfirmModal();
   const deleteSalon = useDeleteSalon();
-  const onBack = () => (data?.accountId ? router.push(`/account/${data?.accountId}`) : router.push('/accounts'));
+  const onBack = () => (data?.accountId ? router.push(`/account/${data?.accountId}`) : router.push('/account'));
   const onEditSalon = () => modalEditRef.current?.open(data?.apiKey || '', data);
 
   const onDeleteSalon = () =>
