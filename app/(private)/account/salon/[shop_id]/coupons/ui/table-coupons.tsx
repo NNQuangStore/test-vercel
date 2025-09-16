@@ -61,7 +61,7 @@ const TableCoupons: React.FC<TableCouponsProps> = ({
       couponSubtitle: o.subTitle || '--',
       printedQuantity: `${o.totalPrint ? o.totalPrint : 0} | ${o.quantity || 0}`,
       couponUsed: o.totalUsed || 0,
-      expiredDate: `${moment(o.endDate).diff(today, 'day')} days`,
+      expiredDate:moment(o.endDate).format('MM-DD-YYYY'),
       status: o.status,
       promotion: `${o.discountType === 0 ? (o.discountValue.toLocaleString() + '%') : (formatMoney(o.discountValue))}`,
       startDate: moment(o.startDate).format('MM-DD-YYYY'),
