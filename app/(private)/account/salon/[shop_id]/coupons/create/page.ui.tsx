@@ -120,6 +120,7 @@ function Page() {
                           { value: "TICKET", label: "Ticket" },
                           { value: "BOOKING", label: "Booking Online" },
                           { value: "review", label: "Review" },
+                          { value: "CASH_DISCOUNT", label: "Cash Discount" },
                         ]}
                       />
                     </Form.Item>
