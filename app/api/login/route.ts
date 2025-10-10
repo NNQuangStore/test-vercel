@@ -24,7 +24,7 @@ export async function POST(req: Request) {
         status: 200,
         headers: {
           'Set-Cookie': [
-            `sessionToken=${accessToken}; Path=/; HttpOnly`,
+            `sessionToken=${accessToken}; Path=/;`,
             `role=${response?.payload?.role?.toString() || '0'}; Path=/;`,
             `fullName=${response?.payload?.fullName || ''}; Path=/;`
           ].join(', ')

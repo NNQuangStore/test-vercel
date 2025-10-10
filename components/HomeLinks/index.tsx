@@ -107,11 +107,15 @@ export function HomeLinks() {
   const name = convertName(cookies?.fullName || 'User');
 
   const onLogout = async () => {
-    router.replace('/login');
+    pageLoadingRef.current?.open();
     try {
       const res = await fetch("api/logout", { method: "POST" });
-      if (res.ok) { }
-    } catch (error) { }
+      if (res.ok) {
+        window.location.href = location.origin;
+      }
+    } catch (error) { } finally {
+      pageLoadingRef.current?.close();
+    }
   };
 
   const initials = useMemo(

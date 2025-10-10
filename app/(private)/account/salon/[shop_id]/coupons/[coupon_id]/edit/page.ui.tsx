@@ -124,6 +124,7 @@ function Page() {
                             { value: "TICKET", label: "Ticket" },
                             { value: "ONLINE", label: "Booking Online" },
                             { value: "REVIEW", label: "Review" },
+                            { value: "CASH_DISCOUNT", label: "Cash Discount" },
                           ]}
                           disabled
                         />
