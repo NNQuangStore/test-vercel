@@ -21,14 +21,20 @@ import { useState } from 'react';
 import dayjs from 'dayjs';
 import LeftSalonInfo from './ui/LeftSalonInfo';
 import RightSalonInfo from './ui/RightSalonInfo';
+import SettingCallerIdModal, { useSettingCallerIdModalRef } from './ui/SettingCallerIdModal';
 
 export default function Page() {
   const { shop_id = '' } = useParams<{ shop_id: string }>();
   const { data, mutate } = useSalonContext();
   const router = useRouter();
   const modalEditRef = useEditSalonDetailRef();
+  const modalSettingCallerIdRef = useSettingCallerIdModalRef();
   const [modalRef, modalContext] = useConfirmModal();
   const deleteSalon = useDeleteSalon();
+  const [params, setParams] = useState({
+    startDate: dayjs().startOf('month').format('MM-DD-YYYY'),
+    endDate: dayjs().endOf('month').format('MM-DD-YYYY'),
+  });
   const onBack = () => (data?.accountId ? router.push(`/account/${data?.accountId}`) : router.push('/account'));
   const onEditSalon = () => modalEditRef.current?.open(data?.apiKey || '', data);
 
@@ -77,13 +83,13 @@ export default function Page() {
     window.open(link, '_blank');
   };
 
-  const [params, setParams] = useState({
-    startDate: dayjs().startOf('month').format('MM-DD-YYYY'),
-    endDate: dayjs().endOf('month').format('MM-DD-YYYY'),
-  });
-
   const dataSummary = useGetAccountInfoSummary(shop_id, params);
   const storeName = data?.companyName || '';
+
+  const onSettingCallerId = async () => {
+    await modalSettingCallerIdRef.current?.open(shop_id);
+    // prepare for case update success
+  };
 
   return (
     <div className='p-6 bg-primary-bg-0 h-full'>
@@ -96,13 +102,14 @@ export default function Page() {
       />
       <div className='flex flex-col gap-4'>
         <div className='flex bg-neutral-1 shadow-custom'>
-          <LeftSalonInfo data={data} onDelete={onDeleteSalon} onEdit={onEditSalon} onCopyLink={onCopyLink} />
+          <LeftSalonInfo data={data} onDelete={onDeleteSalon} onEdit={onEditSalon} onCopyLink={onCopyLink} onSettingCallerId={onSettingCallerId} />
           <RightSalonInfo data={dataSummary.data} />
         </div>
         <EmployeeTable shopId={shop_id} />
       </div>
       {modalContext}
       <EditSalon mutate={mutate} ref={modalEditRef} />
+      <SettingCallerIdModal ref={modalSettingCallerIdRef} />
     </div>
   );
 }

@@ -9,9 +9,10 @@ interface ILeftSalonInfoProps {
   onDelete: () => void;
   onEdit: () => void;
   onCopyLink: (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff') => void;
+  onSettingCallerId?: () => void;
 }
 
-const LeftSalonInfo = ({ data, onDelete, onEdit, onCopyLink }: ILeftSalonInfoProps) => {
+const LeftSalonInfo = ({ data, onDelete, onEdit, onCopyLink, onSettingCallerId = () => {} }: ILeftSalonInfoProps) => {
   return (
     <div className='p-6 flex flex-col gap-6 border-r border-border-3 bg-neutral-2 min-w-[450px]'>
       <div className='flex flex-col gap-4'>
@@ -40,6 +41,9 @@ const LeftSalonInfo = ({ data, onDelete, onEdit, onCopyLink }: ILeftSalonInfoPro
       <div className='flex justify-between gap-2'>
         <Button onClick={onDelete} outline icon='deleteSM' className='flex-1' classNameText='text-primary-5'>
           Delete
+        </Button>
+        <Button onClick={onSettingCallerId} primary icon='settingCallerId' className='flex-1' classNameText='text-white whitespace-nowrap'>
+          Setting Caller ID
         </Button>
         <Button onClick={onEdit} icon='editWhite' secondary className='flex-1'>
           Edit

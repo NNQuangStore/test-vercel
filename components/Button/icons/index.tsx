@@ -28,7 +28,8 @@ import Close from "./close";
 import Publish from "./publish";
 import Calendar from "./calendar";
 import FilterIcon from "./filterIcon";
-
+import SettingCallerIdIcon from "./settingCallerIdIcon";
+  
 export type SVGprops = RNSvgProps<any>;
 // eslint-disable-next-line
 const getIcon = (IconComponent: FC<SVGprops>) => (props: SVGprops) =>
@@ -63,6 +64,7 @@ export const dataIcons = {
   publish: Publish,
   calendar: Calendar,
   filterIcon: FilterIcon,
+  settingCallerId: SettingCallerIdIcon,
 };
 
 type IResult = {
