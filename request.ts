@@ -1,6 +1,8 @@
 import queryString from "query-string";
 
-export const API_URL: string = 'https://api.ontiloo.com';
+// export const API_URL: string = 'https://api.ontiloo.com';
+export const API_URL: string = 'https://sandbox.ontiloo.com';
+ 
 export const paramsPasser = (params: Record<string, any>) => queryString.stringify(
   { ...params || {} },
   {

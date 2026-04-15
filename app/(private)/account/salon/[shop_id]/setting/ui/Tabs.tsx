@@ -7,16 +7,19 @@ import { get } from 'lodash';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import ConfigsTab from './ConfigsTab';
 import ImagesTab from './ImagesTab';
+import PortalSetting from './PortalSetting';
 
 export const TABS_TAB_KEY = {
   SALON_INFORMATION: 'SALON_INFORMATION',
   CONFIG: 'CONFIG',
   IMAGES: 'IMAGES',
+  PORTAL_SETTING: 'PORTAL_SETTING'
 };
 const subTitle = {
   [TABS_TAB_KEY.SALON_INFORMATION]: "Salon Information",
   [TABS_TAB_KEY.CONFIG]: "Salon Configs",
   [TABS_TAB_KEY.IMAGES]: "Salon Images",
+  [TABS_TAB_KEY.PORTAL_SETTING]: "Portal Setting",
 }
 
 const items: ItemCustomTabsProps[] = [
@@ -36,6 +39,12 @@ const items: ItemCustomTabsProps[] = [
     key: TABS_TAB_KEY.IMAGES,
     label: "Salon Images",
     children: <ImagesTab />,
+    icon: "tabSms",
+  },
+   {
+    key: TABS_TAB_KEY.PORTAL_SETTING,
+    label: "Portal Setting",
+    children: <PortalSetting />,
     icon: "tabSms",
   },
 ];
