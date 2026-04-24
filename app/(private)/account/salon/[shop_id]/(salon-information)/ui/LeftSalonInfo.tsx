@@ -8,7 +8,7 @@ interface ILeftSalonInfoProps {
   data?: ISalonDetailResData | null;
   onDelete: () => void;
   onEdit: () => void;
-  onCopyLink: (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff') => void;
+  onCopyLink: (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff' | 'caller') => void;
   onSettingCallerId?: () => void;
 }
 
@@ -36,6 +36,7 @@ const LeftSalonInfo = ({ data, onDelete, onEdit, onCopyLink, onSettingCallerId =
           <TextLinkButton text='Customer Book Link' onClick={() => onCopyLink('booking')} />
           <TextLinkButton text='Gift Card Online Link' onClick={() => onCopyLink('gift-card')} />
           <TextLinkButton text='Admin Mobile Web Link' onClick={() => onCopyLink('web-staff')} />
+          <TextLinkButton text='Caller x Scheduler Link' onClick={() => onCopyLink('caller')} />
         </div>
       </div>
       <div className='flex justify-between gap-2'>
