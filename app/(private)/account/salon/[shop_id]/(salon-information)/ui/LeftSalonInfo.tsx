@@ -8,11 +8,11 @@ interface ILeftSalonInfoProps {
   data?: ISalonDetailResData | null;
   onDelete: () => void;
   onEdit: () => void;
-  onCopyLink: (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff' | 'caller') => void;
+  onCopyLink: (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff' | 'caller' | 'booking-v3') => void;
   onSettingCallerId?: () => void;
 }
 
-const LeftSalonInfo = ({ data, onDelete, onEdit, onCopyLink, onSettingCallerId = () => {} }: ILeftSalonInfoProps) => {
+const LeftSalonInfo = ({ data, onDelete, onEdit, onCopyLink, onSettingCallerId = () => { } }: ILeftSalonInfoProps) => {
   return (
     <div className='p-6 flex flex-col gap-6 border-r border-border-3 bg-neutral-2 min-w-[450px]'>
       <div className='flex flex-col gap-4'>
@@ -34,6 +34,7 @@ const LeftSalonInfo = ({ data, onDelete, onEdit, onCopyLink, onSettingCallerId =
         <div className='flex flex-col gap-1'>
           <TextLinkButton text='Schedule Book Link' onClick={() => onCopyLink('scheduler')} />
           <TextLinkButton text='Customer Book Link' onClick={() => onCopyLink('booking')} />
+          <TextLinkButton text='Customer Book Link V3' onClick={() => onCopyLink('booking-v3')} />
           <TextLinkButton text='Gift Card Online Link' onClick={() => onCopyLink('gift-card')} />
           <TextLinkButton text='Admin Mobile Web Link' onClick={() => onCopyLink('web-staff')} />
           <TextLinkButton text='Caller x Scheduler Link' onClick={() => onCopyLink('caller')} />

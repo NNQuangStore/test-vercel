@@ -59,7 +59,7 @@ export default function Page() {
     router.push(`/account/salon/${shop_id}/setting`);
   };
 
-  const onCopyLink = (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff' | 'caller') => {
+  const onCopyLink = (type: 'scheduler' | 'booking' | 'gift-card' | 'web-staff' | 'caller' | 'booking-v3') => {
     if (!data) return;
     let link = '';
     switch (type) {
@@ -77,6 +77,9 @@ export default function Page() {
         break;
       case 'caller':
         link = `https://caller-id.ontiloo.com/${data.apiKey}`;
+        break;
+      case 'booking-v3':
+        link = `https://booking.ontiloo.com/v3/${data.apiKey}`;
         break;
       default:
         break;
